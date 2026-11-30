@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERA Cloud Training — Ramada Yerevan — 01 Dec 2026 — Billing</title>
+<style>
+:root{
+  --navy:#16263f; --navy2:#1f3557; --navy3:#0e1a2e;
+  --gold:#f0a500; --gold-soft:#ffd166; --gold-dim:#b07d00;
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1c2333; --muted:#5a6478;
+  --red:#d62828; --red-soft:#ffe3e3; --green:#2a9d8f; --green-soft:#e0f2ef;
+  --shadow:0 10px 30px rgba(22,38,63,.10);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--navy3)}
+body{font-family:'Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+
+/* ===== deck ===== */
+.deck{position:relative;width:100vw;height:100vh}
+.slide{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  padding:5.5vh 6vw 9vh;background:var(--bg);
+  background-image:radial-gradient(1200px 600px at 85% -10%, rgba(240,165,0,.08), transparent 60%),
+                   radial-gradient(900px 500px at -5% 110%, rgba(31,53,87,.08), transparent 55%);
+}
+.slide.active{display:flex;animation:slidein .35s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.kicker{font-size:clamp(.7rem,1.6vh,1rem);letter-spacing:.22em;text-transform:uppercase;color:#8a6a00;font-weight:700;margin-bottom:1.4vh}
+h2{font-size:clamp(1.9rem,5.6vh,4.3rem);font-weight:800;color:var(--navy);line-height:1.08;margin-bottom:3vh}
+h2 .accent{color:var(--gold-dim)}
+.sub{font-size:clamp(1rem,2.6vh,1.6rem);color:var(--muted);margin-bottom:3vh;max-width:70ch}
+
+.grid{display:grid;gap:2.4vh}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:var(--radius);padding:3vh 2.2vw;box-shadow:var(--shadow);border:1px solid rgba(22,38,63,.14)}
+.card h3{font-size:clamp(1.05rem,2.8vh,1.7rem);color:var(--navy);margin-bottom:1.2vh;font-weight:700}
+.card p,.card li{font-size:clamp(.85rem,2.2vh,1.25rem);color:var(--muted);line-height:1.45}
+.card ul{padding-left:1.2em}
+.card b{color:var(--ink)}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:.35em 1em;font-size:clamp(.65rem,1.7vh,.95rem);font-weight:700;letter-spacing:.06em;margin-bottom:1.2vh}
+.badge.gold{background:var(--gold);color:var(--navy)}
+.badge.red{background:var(--red)}
+.badge.green{background:var(--green)}
+
+.warn{border-left:6px solid var(--red);background:var(--red-soft);border-radius:12px;padding:2vh 1.6vw;margin-top:2.5vh}
+.warn b{color:var(--red)}
+.warn,.warn p{font-size:clamp(.9rem,2.4vh,1.3rem)}
+.hook{border-left:6px solid var(--gold);background:#fff7e0;border-radius:12px;padding:2vh 1.6vw;margin-top:2.5vh;font-style:italic;color:#7a5b00;font-size:clamp(.9rem,2.4vh,1.3rem)}
+
+/* cover */
+.cover{justify-content:center;align-items:flex-start;background:linear-gradient(135deg,var(--navy3) 0%,var(--navy) 55%,var(--navy2) 100%)}
+.cover .logo{color:var(--gold);font-weight:800;letter-spacing:.3em;font-size:clamp(.9rem,2.4vh,1.4rem);margin-bottom:2.5vh}
+.cover h1{color:#fff;font-size:clamp(2.6rem,8.5vh,6.5rem);font-weight:800;line-height:1.02;margin-bottom:2.5vh}
+.cover h1 span{color:var(--gold)}
+.cover .meta{color:#c6d2e8;font-size:clamp(1rem,2.8vh,1.7rem);line-height:1.7}
+.cover .meta b{color:#fff}
+.cover .chips{margin-top:4vh;display:flex;gap:1vw;flex-wrap:wrap}
+.chip{border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.5em 1.4em;font-size:clamp(.75rem,2vh,1.1rem)}
+.chip.gold{border-color:var(--gold);color:var(--gold)}
+
+/* dark slides: break/lunch/final */
+.dark{background:linear-gradient(135deg,var(--navy3),var(--navy2));justify-content:center;align-items:center;text-align:center}
+.dark .big-emoji{font-size:clamp(4rem,16vh,10rem);margin-bottom:3vh}
+.dark h2{color:#fff;margin-bottom:1.5vh;text-align:center}
+.dark p{color:#c6d2e8;font-size:clamp(1rem,3vh,1.8rem);line-height:1.6}
+.dark .time-badge{display:inline-block;margin-top:3vh;background:var(--gold);color:var(--navy);font-weight:800;border-radius:14px;padding:.6em 1.6em;font-size:clamp(1rem,3.2vh,1.9rem)}
+.dark .kicker{color:var(--gold)}
+
+/* practice slides */
+.practice{background:linear-gradient(160deg,#f0faf7 0%,var(--bg) 45%)}
+.practice .kicker{color:var(--green)}
+.practice h2{color:#17706a}
+.checklist{display:flex;flex-direction:column;gap:1.6vh}
+.check{display:flex;align-items:flex-start;gap:1vw;background:var(--card);border-radius:14px;padding:1.8vh 1.4vw;box-shadow:var(--shadow);font-size:clamp(.9rem,2.5vh,1.35rem)}
+.check .num{flex:0 0 auto;width:2em;height:2em;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em;margin-top:.15em}
+.timer{
+  position:absolute;top:5.5vh;right:6vw;text-align:center;background:var(--card);
+  border-radius:20px;padding:1.6vh 1.4vw;box-shadow:var(--shadow);border:2px solid var(--green);cursor:pointer;user-select:none
+}
+.timer .t-display{font-size:clamp(1.5rem,4.5vh,2.8rem);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer .t-label{font-size:clamp(.6rem,1.5vh,.85rem);letter-spacing:.15em;text-transform:uppercase;color:var(--green);font-weight:700}
+.timer.running{border-color:var(--gold);animation:pulse 2s infinite}
+.timer.done{border-color:var(--red);background:var(--red-soft)}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,165,0,.15)}}
+
+/* quiz */
+.quiz-wrap{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:1.8vh;flex:1;align-content:stretch;overflow:auto}
+.q{background:var(--card);border-radius:14px;padding:2.6vh 1.4vw;box-shadow:var(--shadow);cursor:pointer;position:relative;border:1px solid rgba(22,38,63,.16)}
+.q:hover{border-color:var(--gold)}
+.q .q-text{font-size:clamp(.95rem,2.6vh,1.45rem);font-weight:700;color:var(--navy);margin-bottom:1vh;padding-right:1.6em}
+.q .q-num{position:absolute;top:1.4vh;left:1.2vw;background:var(--navy);color:#fff;border-radius:8px;font-weight:800;font-size:clamp(.65rem,1.6vh,.85rem);padding:.15em .5em}
+.q .q-text{margin-left:2.2em}
+.q .a{display:none;background:var(--gold-soft);color:#5d4400;border-radius:10px;padding:1vh .8vw;font-size:clamp(.8rem,2.1vh,1.1rem);font-weight:700}
+.q.open .a{display:block;animation:slidein .25s ease}
+.q.open{border-color:var(--gold)}
+.quiz-hint{font-size:clamp(.7rem,1.9vh,1rem);color:var(--muted);margin-bottom:2vh}
+
+/* agenda */
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.agenda .mod{background:var(--card);border-radius:var(--radius);padding:2.4vh 1.6vw;box-shadow:var(--shadow)}
+.agenda .mod h3{color:var(--navy);font-size:clamp(1rem,2.8vh,1.5rem);margin-bottom:1.6vh}
+.agenda .row{display:flex;justify-content:space-between;gap:1vw;padding:.9vh 0;border-bottom:1px dashed rgba(22,38,63,.12);font-size:clamp(.75rem,2.1vh,1.15rem)}
+.agenda .row:last-child{border-bottom:none}
+.agenda .row .t{color:var(--gold-dim);font-weight:800;white-space:nowrap}
+.agenda .row .n{color:var(--ink)}
+
+/* window diagram */
+.winrow{display:grid;grid-template-columns:repeat(8,1fr);gap:1vw;margin-top:1vh}
+.win{background:var(--card);border-radius:12px;padding:1.6vh .6vw;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(22,38,63,.14)}
+.win .w-num{font-size:clamp(1.2rem,3.4vh,2rem);font-weight:800;color:var(--navy)}
+.win .w-lbl{font-size:clamp(.55rem,1.5vh,.8rem);color:var(--muted);font-weight:700;line-height:1.3;margin-top:.6vh}
+.win.guest{border-top:6px solid var(--gold)}
+.win.route{border-top:6px solid var(--navy2)}
+
+/* scoreboard slide */
+.sb{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw}
+.team{background:var(--card);border-radius:var(--radius);padding:3.2vh 1vw;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(22,38,63,.14);border-top:6px solid var(--gold)}
+.team .t-name{font-size:clamp(.8rem,2.2vh,1.1rem);font-weight:800;color:var(--navy);margin-bottom:1vh;outline:none}
+.team .t-score{font-size:clamp(2.2rem,7vh,4rem);font-weight:800;color:var(--gold-dim);margin-bottom:1vh}
+
+/* chrome */
+.progress{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);z-index:60;transition:width .3s}
+.counter{position:fixed;right:2vw;bottom:2.4vh;color:#fff;background:var(--navy);padding:.3em 1em;border-radius:999px;font-weight:700;font-size:clamp(.7rem,1.9vh,.95rem);z-index:60;opacity:.85}
+.brand{position:fixed;left:2vw;bottom:2.4vh;z-index:60;font-size:clamp(.6rem,1.7vh,.85rem);color:var(--muted);letter-spacing:.1em;font-weight:600}
+.dark ~ .brand,.cover ~ .brand{color:#fff}
+body.notes .note{display:block}
+.note{
+  display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:9vh;max-width:80vw;
+  background:#fffbe6;border:2px solid var(--gold);border-radius:14px;padding:1.8vh 1.6vw;z-index:70;
+  font-size:clamp(.75rem,2vh,1rem);color:#5d4400;box-shadow:0 12px 40px rgba(0,0,0,.25);line-height:1.5
+}
+.note b{color:var(--navy)}
+.overlay{position:fixed;inset:0;background:rgba(14,26,46,.55);backdrop-filter:blur(3px);z-index:80;display:none;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.overlay .panel{background:var(--card);border-radius:24px;padding:4vh 4vw;max-width:70vw;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.btn{border:none;border-radius:12px;padding:.6em 1.4em;font-weight:800;cursor:pointer;font-size:clamp(.8rem,2.2vh,1.05rem)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--muted);border:1.5px solid rgba(22,38,63,.2)}
+.help{display:none;position:fixed;top:2vh;right:2vw;background:var(--navy);color:#fff;border-radius:12px;padding:1.4vh 1.4vw;z-index:70;font-size:clamp(.65rem,1.8vh,.9rem);line-height:1.8;box-shadow:var(--shadow)}
+.help.show{display:block}
+.help b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- 01 COVER -->
+<section class="slide cover">
+  <div class="logo">OPERA CLOUD · TRAINING DAY · SESSION 3</div>
+  <h1>Billing<br><span>Windows · PI · PM · Checkout</span></h1>
+  <div class="meta">
+    <b>Ramada Yerevan</b><br>
+    Tuesday · 01 December 2026 · 09:00<br>
+    Trainer: Karlen Abelyan · HRS International
+  </div>
+  <div class="chips">
+    <div class="chip gold">Environment: UAT</div>
+    <div class="chip">Billing — вся тема</div>
+    <div class="chip">Team Challenge continues</div>
+  </div>
+  <div class="note"><b>Open:</b> «Barev! Третий день. Брони созданы, routing настроен — сегодня разбираем, как за всё это платят. К вечеру каждый соберёт полный счёт: окна, платёжные инструкции, PM и checkout по шагам.»</div>
+</section>
+
+<!-- 02 RECAP -->
+<section class="slide">
+  <div class="kicker">09:00 · Welcome</div>
+  <h2>Рекап + план дня</h2>
+  <div class="grid g3">
+    <div class="card"><div class="badge gold">Помним</div><h3>Брони</h3><p>Look To Book · Stay Details · Rate Info · Room Diary</p></div>
+    <div class="card"><div class="badge gold">Умеем</div><h3>Routing + PI</h3><p>Практика 6: RT на Window 2, Payee = Company, Direct Bill</p></div>
+    <div class="card"><div class="badge gold">Сегодня</div><h3>Billing</h3><p>8 окон · Payee · постинги · возвраты · фискал · PM · checkout</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🏆 Team Challenge</h3><p>Команды те же. 4 практики и 2 квиза — очки капают до самого финала.</p></div>
+    <div class="card"><h3>⚠️ Напоминание</h3><p>Работаем в UAT. Цветная полоса среды — проверить перед стартом.</p></div>
+  </div>
+  <div class="hook">💬 «Бронь — это дом. Billing — это водопровод: не знаешь, где труба — будет затопление. Сегодня разбираем каждую трубу.»</div>
+  <div class="note"><b>Скажи:</b> быстрый опрос по кругу: кто настроил routing на своей домашней брони? У кого сработал перенос заряда на Window 2? Счёт команд — клавиша G.</div>
+</section>
+
+<!-- 03 AGENDA -->
+<section class="slide">
+  <div class="kicker">Agenda</div>
+  <h2>Расписание дня</h2>
+  <div class="agenda">
+    <div class="mod">
+      <h3>🌅 Утро — окна и платёжки</h3>
+      <div class="row"><span class="t">09:10</span><span class="n">Billing — сердце брони</span></div>
+      <div class="row"><span class="t">09:35</span><span class="n">8 окон · Payee</span></div>
+      <div class="row"><span class="t">10:00</span><span class="n">Payment Instructions</span></div>
+      <div class="row"><span class="t">10:40</span><span class="n">🚀 Практика: PI + No Post</span></div>
+      <div class="row"><span class="t">11:05</span><span class="n">Post Charge · Post Payment</span></div>
+      <div class="row"><span class="t">11:40</span><span class="n">🚀 Практика: заряды и оплата</span></div>
+      <div class="row"><span class="t">12:05</span><span class="n">Возвраты · Adjustments · Скидки</span></div>
+      <div class="row"><span class="t">12:30</span><span class="n">⚡ Quiz A · 🍽 Обед</span></div>
+    </div>
+    <div class="mod">
+      <h3>🌆 День — PM и checkout</h3>
+      <div class="row"><span class="t">13:55</span><span class="n">Фискальные чеки · Армения</span></div>
+      <div class="row"><span class="t">14:15</span><span class="n">City Ledger · AR Accounts</span></div>
+      <div class="row"><span class="t">14:40</span><span class="n">🚀 Практика: City Ledger</span></div>
+      <div class="row"><span class="t">15:05</span><span class="n">☕ Перерыв</span></div>
+      <div class="row"><span class="t">15:20</span><span class="n">Fixed Charges · PM — Posting Master</span></div>
+      <div class="row"><span class="t">16:15</span><span class="n">🚀 Практика: PM для блока</span></div>
+      <div class="row"><span class="t">16:40</span><span class="n">Checkout: 7 шагов · До/после EOD ⚡ Quiz B</span></div>
+      <div class="row"><span class="t">17:40</span><span class="n">🏆 Финал · Q&A · конец 18:00</span></div>
+    </div>
+  </div>
+  <div class="note"><b>Скажи:</b> «Самые важные блоки — фискал в 13:55 (Армения, это наша действительность) и правила EOD в 17:05. Их пропускать нельзя.»</div>
+</section>
+
+<!-- 04 BILLING OVERVIEW -->
+<section class="slide">
+  <div class="kicker">09:10 · Billing</div>
+  <h2>Billing — <span class="accent">финансовое сердце</span> брони</h2>
+  <div class="grid g3">
+    <div class="card"><h3>📍 Где живёт</h3><p><b>Front Desk → In House</b> → бронь → I Want To → <b>Billing</b>. Или из Reservation Overview → Balance</p></div>
+    <div class="card"><h3>👥 Какие брони</h3><p>In House · Due Out · Checked Out с Open Folio — все открытые счета</p></div>
+    <div class="card"><h3>🛠 Что можно</h3><p>Post charges/payments · transfer · adjust · split · folio (print/email) · refunds</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>👁 Виды отображения</h3><p>Один заряд — одна панель. Два окна — side-by-side. Больше двух — panel + drawer с балансами остальных окон</p></div>
+    <div class="card"><h3>📄 Detailed vs Summarized</h3><p>По умолчанию — детально. Сводно: одинаковые коды группируются в строку с итогом. Перенос сводной строки = перенос всех транзакций внутри</p></div>
+  </div>
+  <div class="hook">💬 «Всё, что гость должен отелю, и всё, что отель должен гостю — на одном экране. Умение читать Billing = умение закрывать смену без сюрпризов.»</div>
+  <div class="note"><b>Показать:</b> Front Desk → In House → открыть любую бронь → I Want To → Billing. Пройтись по панели: окна, иконки payment method, Payee, кнопки Post Charge / Post Payment, vertical ellipsis.</div>
+</section>
+
+<!-- 05 8 WINDOWS -->
+<section class="slide">
+  <div class="kicker">09:35 · Windows</div>
+  <h2>8 окон — <span class="accent">8 суб-счетов</span> одной брони</h2>
+  <div class="winrow">
+    <div class="win guest"><div class="w-num">#1</div><div class="w-lbl">Гость<br>по умолчанию</div></div>
+    <div class="win route"><div class="w-num">#2</div><div class="w-lbl">Routing<br>Payee 2</div></div>
+    <div class="win route"><div class="w-num">#3</div><div class="w-lbl">Routing<br>Payee 3</div></div>
+    <div class="win route"><div class="w-num">#4</div><div class="w-lbl">Routing<br>Payee 4</div></div>
+    <div class="win route"><div class="w-num">#5</div><div class="w-lbl">Routing<br>Payee 5</div></div>
+    <div class="win route"><div class="w-num">#6</div><div class="w-lbl">Routing<br>Payee 6</div></div>
+    <div class="win route"><div class="w-num">#7</div><div class="w-lbl">Routing<br>Payee 7</div></div>
+    <div class="win route"><div class="w-num">#8</div><div class="w-lbl">Routing<br>Payee 8</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🟡 Window #1 — гость</h3><p><b>ВСЕ нероутинговые заряды</b> падают сюда автоматически. Payee — профиль основного гостя. Это окно «по умолчанию»</p></div>
+    <div class="card"><h3>🔵 Windows #2–#8 — маршрутизация</h3><p>Попадает ТОЛЬКО то, что matching routing instructions. У каждого окна — свой <b>Payee</b> и свой <b>Payment Method</b></p></div>
+  </div>
+  <div class="warn"><b>City Ledger:</b> чтобы баланс окна ушёл в AR Account как инвойс — профиль AR Account должен быть выбран <b>Payee</b> этого окна. Отдельно существуют comp-окна #101–#108 для комплиментарных зарядов.</div>
+  <div class="note"><b>Скажи:</b> «Фраза для запоминания: routing пишет адрес на конверте, окно — почтовый ящик, Payee — получатель, PI — чем получатель платит.» Routing instructions удаляются через 30 дней после checkout — не хранятся вечно.</div>
+</section>
+
+<!-- 06 PAYEE -->
+<section class="slide">
+  <div class="kicker">09:35 · Payee</div>
+  <h2>Payee — <span class="accent">кто получает счёт</span></h2>
+  <div class="grid g3">
+    <div class="card"><h3>🧑 Window #1</h3><p>Payee всегда — <b>primary guest profile</b> брони. Менять нельзя — это окно гостя</p></div>
+    <div class="card"><h3>🏢 Windows #2–#8</h3><p>Payee — любой связанный профиль: <b>Company · Travel Agent · Source · Contact</b> или другой гость</p></div>
+    <div class="card"><h3>🔒 Confidential</h3><p>Чекбокс на окнах 2–8 — фолио окна <b>не печатается</b> (control Confidential Billing Window). Для скрытых корпоративных тарифов</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🧾 Зачем это на практике</h3><p>Window 2 = «счёт компании»: Payee Company + Payment Method Direct Bill → при выезде уходит в City Ledger одной суммой</p></div>
+    <div class="card"><h3>⚠️ Несколько AR Accounts</h3><p>У компании может быть несколько AR-счетов — тогда в Address выбираем конкретный <b>AR Address</b>, иначе инвойс улетит не туда</p></div>
+  </div>
+  <div class="hook">💬 «Payee — это имя на счёте. Не совпало имя — не совпал счёт. Проверяй Payee до того, как заряды начали капать.»</div>
+  <div class="note"><b>Показать:</b> на брони с routing (вчерашняя домашка) открыть Billing → кликнуть по окну 2 → показать Payee и иконку метода оплаты. Сопоставить с Window 1.</div>
+</section>
+
+<!-- 07 PI INTRO -->
+<section class="slide">
+  <div class="kicker">10:00 · Payment Instructions</div>
+  <h2>PI — <span class="accent">чем платит каждое окно</span></h2>
+  <div class="grid g3">
+    <div class="card" style="border-top:6px solid var(--gold)"><h3>🔀 Routing</h3><p><b>КУДА</b> идут заряды. Правила дорожного движения: RT на Window 2, F&B на Window 1</p></div>
+    <div class="card" style="border-top:6px solid var(--navy2)"><h3>💳 Payment Instructions</h3><p><b>ЧЕМ</b> платит каждое окно: карта, наличные, Direct Bill. Метод + детали на каждое окно 1–8</p></div>
+    <div class="card" style="border-top:6px solid var(--green)"><h3>🤝 Работают в паре</h3><p>Настраиваются вместе и <b>до check-in</b>. Routing без PI = заряды собрались, а платить нечем</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>📍 Путь</h3><p>I Want To → <b>Payment Instructions</b> · или Reservation Presentation → Payment Instructions</p></div>
+    <div class="card"><h3>🎯 Что ещё умеет PI</h3><p>CC pre-authorizations · история транзакций по карте · Pre/Post-Stay Charging · Video Checkout · Auto-settle</p></div>
+  </div>
+  <div class="note"><b>Скажи:</b> «Вчера вы уже трогали PI в практике 6 — ставили Direct Bill на Window 2. Сегодня разбираем каждый чекбокс, чтобы не тыкать наугад.»</div>
+</section>
+
+<!-- 08 PI CHECKBOXES -->
+<section class="slide">
+  <div class="kicker">10:00 · PI checkboxes</div>
+  <h2>Чекбоксы PI — <span class="accent">8 переключателей</span></h2>
+  <div class="grid g4">
+    <div class="card"><div class="badge red">No Post</div><p>Блокирует интерфейсные заряды на счёт. Ручной постинг — с предупреждением. Гость не наставит телефонных</p></div>
+    <div class="card"><div class="badge">Pre-Stay</div><p>Заряды и платежи <b>до заезда</b> (guest ledger). Депозиты заранее</p></div>
+    <div class="card"><div class="badge">Post-Stay</div><p>Заряды <b>после checkout</b>, до EOD. Опоздавший POS догоняет счёт</p></div>
+    <div class="card"><div class="badge">Auto-settle</div><p>Периодический авто-расчёт фолио (Type + Days). Для long-stay</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:2.4vh">
+    <div class="card"><div class="badge">Video Checkout</div><p>Гость может выехать через ТВ-меню номера</p></div>
+    <div class="card"><div class="badge">Credit Limit Auto Pay</div><p>Авто-списание при превышении кредитного лимита метода оплаты</p></div>
+    <div class="card"><div class="badge">Always Checked In</div><p>Checkout → авто-новая бронь + check-in. Перманентные house accounts, псевдо-номера</p></div>
+    <div class="card"><div class="badge">Exclude Auto Auth</div><p>Исключить бронь из автоматической авторизации карт</p></div>
+  </div>
+  <div class="warn"><b>No Post — частый вопрос на собеседовании:</b> чекбокс наследуется из конфигурации Payment Method. Ручной постинг на No Post-бронь требует задачи Post Charges to No-Post Reservations.</div>
+  <div class="note"><b>Скажи:</b> каждый чекбокс зависит от своего OPERA Control (Pre Stay Charges, Post Stay Charges, Auto Settlement Rules…). Если чекбокса нет — control выключен, это к конфигурации property, не к вам.</div>
+</section>
+
+<!-- 09 PI DETAILS -->
+<section class="slide">
+  <div class="kicker">10:00 · PI details</div>
+  <h2>Payment Details — <span class="accent">карточные дела</span></h2>
+  <div class="grid g3">
+    <div class="card"><h3>💳 Поля на окно 1–8</h3><p>Payment Method · Card Number · Expiry · Card Present · Card Holder Name · Authorisation Rule · Amount/%</p></div>
+    <div class="card"><h3>➕ CC Authorization</h3><p>Vertical ellipsis → <b>Additional</b> (сумма + EMV-терминал) или <b>Manual</b> (сумма + approval code). История: Authorizations · Payments · Refunds · Failures</p></div>
+    <div class="card"><h3>✉️ Opt-In Email Folio</h3><p>Фолио на email при checkout / Batch Folios / auto-settle. Адрес берётся из профиля, можно добавить</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🔀 Move Payment Method</h3><p>Перенос деталей оплаты из окна в окно. No Post автоматически пересчитывается по конфигурации окна-получателя</p></div>
+    <div class="card"><h3>🔐 Purge</h3><p>Данные карт checked-out / cancelled / no-show очищаются по control <b>Days to Purge Credit Cards</b>. Не храним вечно — PCI</p></div>
+  </div>
+  <div class="hook">💬 «Get Token читает карту с EMV-терминала. Ручной ввод карты = Card Present снят + предупреждение. Это защита от „карта друга“.»</div>
+  <div class="note"><b>Показать:</b> PI любой брони → New/Edit Payment Instructions → прокрутить поля Payment Details. Показать vertical ellipsis: Credit Card Authorization, Credit Card History, Move Payment Method, View Routing Instructions.</div>
+</section>
+
+<!-- 10 P1 PRACTICE -->
+<section class="slide practice">
+  <div class="kicker">Practice 1 · 10:40</div>
+  <h2>🚀 Практика: Payment Instructions</h2>
+  <div class="timer" data-min="20"><div class="t-display">20:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Открыть свою бронь из домашки → I Want To → Payment Instructions</div></div>
+    <div class="check"><div class="num">2</div><div>New/Edit Payment Instructions → Window 2: Payment Method = <b>Direct Bill</b></div></div>
+    <div class="check"><div class="num">3</div><div>Window 3: включить <b>No Post</b> → попробовать запостить туда заряд (видишь предупреждение?)</div></div>
+    <div class="check"><div class="num">4</div><div>Vertical ellipsis → <b>Move Payment Method</b>: перенести метод из Window 2 в Window 4</div></div>
+    <div class="check"><div class="num">5</div><div>Включить Opt-In Email Folio (если есть email на профиле)</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Показать тренеру PI с двумя настроенными окнами — +15 очков</div></div>
+  </div>
+  <div class="note"><b>Следи:</b> главное — понять разницу окон и не путать Move Payment Method с routing. Если предупреждение No Post не выскочило — значит, постинг идёт мимо окна, разберитесь почему.</div>
+</section>
+
+<!-- 11 POST CHARGE -->
+<section class="slide">
+  <div class="kicker">11:05 · Post Charge</div>
+  <h2>Post Charge — <span class="accent">начислить</span></h2>
+  <div class="grid g4">
+    <div class="card"><h3>🪟 Window</h3><p>Куда постим (по умолчанию — открытое окно)</p></div>
+    <div class="card"><h3>🔢 Code</h3><p>Transaction code. Описание → подсказка списка</p></div>
+    <div class="card"><h3>💰 Price × Qty</h3><p>Итог = Price × Quantity. Цена может подставиться из кода</p></div>
+    <div class="card"><h3>📝 Extra</h3><p>Arrangement · Supplement · Reference · Check Number (POS)</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>➖ Отрицательный charge</h3><p>Разрешён (rebate), но <b>Supplement обязателен</b> — система требует причину. Без причины — отказ</p></div>
+    <div class="card"><h3>🧾 Charge и депозит</h3><p>Charge попадает в окно Charges. При расчёте депозит из Payments <b>поглощает</b> заряды — balance падает</p></div>
+  </div>
+  <div class="warn"><b>Всегда проверяй окно перед Apply:</b> заряд, запощенный не в то окно, потом ищешь по фолио с фонариком. Окно выбирается в первой же строке.</div>
+  <div class="note"><b>Показать:</b> Billing → Post Charge → выбрать Window 2 → Code (минибар/прачечная) → Price 5000 → Apply Charge. Показать строку в окне. Потом Edit Posting через ellipsis.</div>
+</section>
+
+<!-- 12 POST PAYMENT -->
+<section class="slide">
+  <div class="kicker">11:05 · Post Payment</div>
+  <h2>Post Payment — <span class="accent">депозит vs прямая</span></h2>
+  <div class="grid g2">
+    <div class="card" style="border-top:6px solid var(--green)"><div class="badge green">Deposit</div><p><b>Деньги вперёд</b>, до полного расчёта. Гость платит до/во время пребывания. Поглощает charges при settlement</p></div>
+    <div class="card" style="border-top:6px solid var(--gold)"><div class="badge gold">Direct Payment</div><p><b>Оплата в момент</b> — закрывает конкретные charges. Оплата «за что-то»</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>↩️ Возврат депозита</h3><p><b>Частичный — разрешён.</b> Депозит 50,000, charges 35,000 → вернуть можно 15,000</p></div>
+    <div class="card"><h3>↩️ Возврат прямой</h3><p><b>Только полный.</b> Прямая 35,000 → вернуть можно только все 35,000, не «часть за ужин»</p></div>
+  </div>
+  <div class="hook">💬 «Правило большого пальца: есть шанс частичного возврата (ранний выезд, отмена услуг) — постить депозит. Уверены, что это финальная оплата — прямая.»</div>
+  <div class="note"><b>Скажи:</b> «Метод оплаты выбирается в Post Payment: Cash, Card, Check… Метод с фискальной точки решает, будет ли чек — об этом после обеда.»</div>
+</section>
+
+<!-- 13 P2 PRACTICE -->
+<section class="slide practice">
+  <div class="kicker">Practice 2 · 11:40</div>
+  <h2>🚀 Практика: заряды и оплата</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>На своей брони: Post Charge × 2 в Window 1 (например, Room 25,000 + Minibar 3,000)</div></div>
+    <div class="check"><div class="num">2</div><div>Post Payment: <b>Deposit</b> 50,000 AMD (Cash или Card)</div></div>
+    <div class="check"><div class="num">3</div><div>Ещё один charge 7,000 → посмотреть, как меняется Balance</div></div>
+    <div class="check"><div class="num">4</div><div>Vertical ellipsis → <b>Edit Posting</b> — поправить количество одного charge</div></div>
+    <div class="check"><div class="num">5</div><div>Перетащить один charge drag-n-drop в Window 2 (если настроен routing — сравнить поведение)</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Объяснить тренеру разницу Deposit vs Direct — +15 очков</div></div>
+  </div>
+  <div class="note"><b>Следи:</b> сумма депозита должна покрыть charges — покажи, как баланс уходит в минус при переплате (credit) и что это нормально до settlement.</div>
+</section>
+
+<!-- 14 REFUNDS -->
+<section class="slide">
+  <div class="kicker">12:05 · Refunds</div>
+  <h2>Возвраты — <span class="accent">деньги назад</span></h2>
+  <div class="grid g3">
+    <div class="card"><h3>🟢 Депозит</h3><p>Возврат <b>частичный</b>. Минус-платёж в Payments: −15,000 → гость получает остаток</p></div>
+    <div class="card"><h3>🟡 Прямая оплата</h3><p>Возврат <b>только полный</b>: −35,000 целиком. «За ужин» вернуть нельзя</p></div>
+    <div class="card"><h3>🔵 CC Refund</h3><p>Возврат по карте — <b>исходным методом оплаты</b>. Кнопка появляется у payment-транзакции (CC)</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>➖ Конвенция минуса</h3><p>Возврат = <b>отрицательный платёж</b> в окне Payments. Не deletion, не adjustment — именно минус-платёж</p></div>
+    <div class="card"><h3>🧾 Фискал возврата</h3><p>Возврат по карте/наличным в Армении — фискальная операция: чек возврата печатается. Внутренние методы — без чека</p></div>
+  </div>
+  <div class="warn"><b>Платежи НИКОГДА не удаляются.</b> Даже в тот же день. Только refund/reverse. Delete Same Day Transaction не работает на Payment и Paid-out — защита аудита.</div>
+  <div class="note"><b>Скажи:</b> «Гость внёс депозит и уехал на день раньше — депозит, частичный возврат остатка. Гость заплатил прямо и просит вернуть за ужин — только полный возврат, потом новый правильный платёж.»</div>
+</section>
+
+<!-- 15 ADJUSTMENTS -->
+<section class="slide">
+  <div class="kicker">12:05 · Adjustments</div>
+  <h2>Post Adjustment — <span class="accent">коррекция баланса</span></h2>
+  <div class="grid g3">
+    <div class="card"><h3>🎯 Что это</h3><p>Балансирующая проводка. Не скидка, не возврат, не удаление. Amount или % + <b>Reason</b></p></div>
+    <div class="card"><h3>📍 Где живёт</h3><p><b>Только окно Adjustments.</b> Не Charges, не Payments — никогда</p></div>
+    <div class="card"><h3>🕐 После EOD</h3><p>Единственный способ поправить вчерашнюю сумму: оригинал остаётся, adjustment рядом — audit trail цел</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>✅ Когда применять</h3><p>Ошибка в сумме · write-off (списание) · коррекция после Night Audit · балансировка фолио</p></div>
+    <div class="card"><h3>❌ Когда НЕ применять</h3><p>Скидка гостю → Discounts. Возврат денег → Refund. «Незаметно убрать charge» → никак, только reversal логикой</p></div>
+  </div>
+  <div class="warn"><b>Никогда не удаляй charge вместо adjustment.</b> Оригинал остаётся в истории, рядом ложится минус — так ревизор видит всю картину. Удаление ломает фискальную цепочку.</div>
+  <div class="note"><b>Показать:</b> Billing → выбрать charge → ellipsis → Post Adjustment → Amount 5,000 + Reason (Comp/Price Error). Показать строку в окне Adjustments и итоговый баланс.</div>
+</section>
+
+<!-- 16 DISCOUNTS -->
+<section class="slide">
+  <div class="kicker">12:05 · Discounts</div>
+  <h2>Скидки и Tax Exemption</h2>
+  <div class="grid g2">
+    <div class="card"><div class="badge gold">Discounts</div><p>Скидка уменьшает <b>базовую сумму</b> — влияет на фискальный чек. Окно Discounts. Процент или сумма</p></div>
+    <div class="card"><div class="badge green">Tax Exemption</div><p>Освобождение от налога — окно Tax Exemption. Дипломаты, организации с льготой. Меняет налог, не базу</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>⚠️ Правило кассира</h3><p>Скидка/освобождение должны остаться в окне <b>закрывающего кассира</b>. Если остались в чужой смене — фолио не сойдётся при закрытии</p></div>
+    <div class="card"><h3>🤔 Discount vs Adjustment</h3><p>Скидка = гостю дешевле (чек меняется). Adjustment = внутренняя балансировка (чек не трогает). Разные окна = разная фискальная судьба</p></div>
+  </div>
+  <div class="hook">💬 «Три окна-близнеца, которых путают: Discounts (гость платит меньше), Adjustments (исправляем ошибку), Tax Exemption (налог не берём). У каждого своя комната в доме.»</div>
+  <div class="note"><b>Скажи:</b> «Спросите группу: гость жалуется на завышенный счёт за ночь — скидка или adjustment? Ответ: зависит — это была ошибка (adjustment) или жест доброй воли (discount). Причина определяет окно.»</div>
+</section>
+
+<!-- 17 QUIZ A -->
+<section class="slide">
+  <div class="kicker">12:30 · Quiz A</div>
+  <h2>⚡ Квиз A: окна и платежи</h2>
+  <div class="quiz-hint">Клик по карточке — ответ. Правильный ответ вслух = очки команде.</div>
+  <div class="quiz-wrap">
+    <div class="q"><div class="q-num">1</div><div class="q-text">Сколько billing windows у брони?</div><div class="a">8 (#1–#8). Плюс comp-окна #101–#108 при активном Comp Request</div></div>
+    <div class="q"><div class="q-num">2</div><div class="q-text">Что попадает в Window #1?</div><div class="a">ВСЕ нероутинговые заряды. Payee — основной гость</div></div>
+    <div class="q"><div class="q-num">3</div><div class="q-text">Routing vs Payment Instructions — разница?</div><div class="a">Routing = КУДА идут заряды. PI = ЧЕМ платит каждое окно</div></div>
+    <div class="q"><div class="q-num">4</div><div class="q-text">Возврат депозита 50,000 при charges 35,000?</div><div class="a">Частичный возврат разрешён: максимум 15,000</div></div>
+    <div class="q"><div class="q-num">5</div><div class="q-text">Возврат прямой оплаты — какой?</div><div class="a">Только полный, всей суммой</div></div>
+    <div class="q"><div class="q-num">6</div><div class="q-text">Куда постить adjustment? Куда скидку?</div><div class="a">Adjustment → окно Adjustments. Скидка → окно Discounts</div></div>
+    <div class="q"><div class="q-num">7</div><div class="q-text">No Post — что делает?</div><div class="a">Блокирует интерфейсные заряды на счёт; ручной постинг — с предупреждением</div></div>
+    <div class="q"><div class="q-num">8</div><div class="q-text">Кто может быть Payee окна #2?</div><div class="a">Любой связанный профиль: Company, Agent, Source, Contact, другой гость</div></div>
+  </div>
+  <div class="note"><b>Формат:</b> команда отвечает по очереди, клик открывает ответ. Правильный ответ вслух = +5. После квиза — обед, вернуть к 13:55.</div>
+</section>
+
+<!-- 18 LUNCH -->
+<section class="slide dark">
+  <div class="kicker">12:45 · Lunch</div>
+  <div class="big-emoji">🍽</div>
+  <h2>Обед</h2>
+  <p>Заряды запощены, депозиты на местах.<br>После перерыва: фискальные чеки и City Ledger.</p>
+  <div class="time-badge">60 минут · к 13:55</div>
+</section>
+
+<!-- 19 FISCAL -->
+<section class="slide">
+  <div class="kicker">13:55 · Fiscal</div>
+  <h2>Фискальные чеки — <span class="accent">Армения</span></h2>
+  <div class="grid g2">
+    <div class="card" style="border-top:6px solid var(--green)"><h3>✅ Чек ПЕЧАТАЕТСЯ</h3><p><b>Cash</b> · <b>Card</b> — деньги двигаются через стойку/терминал. HDS (налоговая система) требует фискальный чек на каждую такую операцию</p></div>
+    <div class="card" style="border-top:6px solid var(--red)"><h3>❌ Чек НЕ печатается</h3><p><b>Direct Bill</b> (City Ledger) · внутренние методы (barter, loyalty-баллы — по конфигурации property). Деньги на стойке не двигаются</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🧾 Возвраты</h3><p>Возврат cash/card — тоже фискальная операция: печатается чек возврата. Это требование налоговой, не каприз OPERA</p></div>
+    <div class="card"><h3>⚠️ Гость просит чек за DB?</h3><p>Объяснить: фискального чека нет — это перенос задолженности, компания получит <b>инвойс AR</b>. Дать information folio по запросу</p></div>
+  </div>
+  <div class="warn"><b>Скидки меняют базу чека, adjustments — нет.</b> Поэтому они в разных окнах: фискальная отчётность должна видеть настоящую базу налогообложения.</div>
+  <div class="note"><b>Скажи:</b> «Правило Армении: движение денег = фискальный след. Нет движения денег на стойке — нет чека. Простой тест: „деньги перешли из рук в руки?“»</div>
+</section>
+
+<!-- 20 CITY LEDGER -->
+<section class="slide">
+  <div class="kicker">14:15 · City Ledger</div>
+  <h2>City Ledger — <span class="accent">счёт компании</span></h2>
+  <div class="grid g3">
+    <div class="card"><h3>🏦 Что это</h3><p>Дебиторка отеля (A/R). Заряды гостя переходят на счёт компании — инвойс уйдёт позже, оплата по условиям</p></div>
+    <div class="card"><h3>🔑 Требование</h3><p>Payee окна = профиль с <b>AR Account</b> + AR Address. Нет AR-счёта — некуда переводить, settlement не пройдёт</p></div>
+    <div class="card"><h3>🕐 Когда</h3><p>Settlement методом <b>Direct Bill</b>. Инвойс создаётся во время <b>EOD</b> (Auto Transfer of Direct Bill Folios)</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🔒 Замаскированные суммы</h3><p>Сумма к оплате отображается как ##### — кнопка <b>View Folio Balances</b> раскрывает. Флагнутый AR-счёт требует задачи Override Flagged Account Direct Bill</p></div>
+    <div class="card"><h3>⚠️ Полный, не частичный</h3><p>DB settlement — всегда <b>полное закрытие окна</b>. Нужна часть наличными? Сначала cash, потом DB на остаток</p></div>
+  </div>
+  <div class="hook">💬 «Гость уехал, а счёт живёт: window → AR Account → инвойс → бухгалтерия. Ваша часть — правильно собрать Payee и AR Address до выезда.»</div>
+  <div class="note"><b>Показать:</b> профиль компании → AR Account. Потом бронь с Window 2 (Payee = Company) → Billing → окно 2 → показать, как Direct Bill закрывает окно (в UAT).</div>
+</section>
+
+<!-- 21 P3 PRACTICE -->
+<section class="slide practice">
+  <div class="kicker">Practice 3 · 14:40</div>
+  <h2>🚀 Практика: City Ledger</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Найти/создать бронь с Company (из пятничной практики профилей)</div></div>
+    <div class="check"><div class="num">2</div><div>Routing: RT (Room & Tax) → Window 2, Payee = своя Company</div></div>
+    <div class="check"><div class="num">3</div><div>PI Window 2: Payment Method = <b>Direct Bill</b></div></div>
+    <div class="check"><div class="num">4</div><div>Проверить у Company профиля наличие AR Account / AR Address (если нет — создать)</div></div>
+    <div class="check"><div class="num">5</div><div>Запостить тестовый Room charge → убедиться: улетел на Window 2</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Сценарий собран: routing + PI + AR на месте — +15 очков</div></div>
+  </div>
+  <div class="note"><b>Следи:</b> типичная ошибка — Payee есть, AR Account нет. Settlement в проде упадёт. В UAT это не всегда видно — проговорить вслух.</div>
+</section>
+
+<!-- 22 BREAK -->
+<section class="slide dark">
+  <div class="kicker">15:05 · Break</div>
+  <div class="big-emoji">☕</div>
+  <h2>Перерыв</h2>
+  <p>City Ledger собраны. Дальше — Fixed Charges и PM Posting Master.</p>
+  <div class="time-badge">15 минут · к 15:20</div>
+</section>
+
+<!-- 23 FIXED CHARGES -->
+<section class="slide">
+  <div class="kicker">15:20 · Fixed Charges</div>
+  <h2>Fixed Charges — <span class="accent">автопилот зарядов</span></h2>
+  <div class="grid g3">
+    <div class="card"><h3>🔁 Frequency</h3><p>Once · Daily · Weekly (Day to Execute 1–7) · Monthly (1–31/End) · Quarterly · Yearly</p></div>
+    <div class="card"><h3>💰 Расчёт</h3><p><b>Amount</b> = Price × Quantity · или <b>% of Room Rate</b> (включая add-to-rate пакеты)</p></div>
+    <div class="card"><h3>🕐 Когда постятся</h3><p>Автоматически в <b>EOD</b> по расписанию. Никто не тыкает руками каждый день</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🧭 Routing</h3><p>Если у брони есть routing instructions — fixed charge уходит в положенное окно. Не всегда в Window 1!</p></div>
+    <div class="card"><h3>✏️ Управление</h3><p>Можно добавлять, редактировать, удалять <b>до</b> того как запощено. Запощено = только adjustment</p></div>
+  </div>
+  <div class="hook">💬 «Парковка 5,000/ночь, resort fee, городской tax — всё это fixed charges. Настроил один раз, EOD постит каждую ночь.»</div>
+  <div class="note"><b>Показать:</b> I Want To → Fixed Charges → New → Frequency Daily → Amount 5,000 → Transaction Code (parking) → Save. Объяснить, что появятся в EOD.</div>
+</section>
+
+<!-- 24 PM WHAT -->
+<section class="slide">
+  <div class="kicker">15:45 · Posting Master</div>
+  <h2>PM — <span class="accent">мастер-счёт блока</span></h2>
+  <div class="grid g3">
+    <div class="card" style="border-top:6px solid var(--gold)"><div class="badge gold">Назначение 1</div><h3>💸 Billing</h3><p>Заряды участников группы рутятся/переносятся на общий <b>Block master account</b> → компания получает ОДИН сводный счёт</p></div>
+    <div class="card" style="border-top:6px solid var(--navy2)"><div class="badge">Назначение 2</div><h3>📋 Rooming List template</h3><p>Брони из rooming list наследуют атрибуты от PM — rate, настройки. Шаблон для массов</p></div>
+    <div class="card" style="border-top:6px solid var(--green)"><div class="badge green">Что это технически</div><h3>🛏 Псевдо-бронь</h3><p>PM room type — не занимает инвентарь. В Manage Reservation есть, в Room Diary — нет</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>⚠️ Правило 0.00</h3><p>Rate code блока должен иметь <b>цену 0.00 для PM room type</b>. Нет нулевой цены — PM не создастся</p></div>
+    <div class="card"><h3>🧩 Несколько PM</h3><p>Можно: один PM для Room & Tax, второй для телефонных. «Additional PM reservation» — подтвердить и создать</p></div>
+  </div>
+  <div class="warn"><b>Группа без PM = 30 отдельных фолио</b> и вручную собирать счёт для компании. PM — это один сводный документ и счастливая бухгалтерия.</div>
+  <div class="note"><b>Скажи:</b> «PM для блока — то же, что Window 2 для обычной брони: место, куда сходятся чужие заряды. Только масштаб — весь блок.»</div>
+</section>
+
+<!-- 25 PM FLOW -->
+<section class="slide">
+  <div class="kicker">15:45 · PM flow</div>
+  <h2>Создание PM — <span class="accent">5 шагов</span></h2>
+  <div class="grid g2">
+    <div class="card"><h3>🧭 Путь</h3><p><b>Bookings → Blocks → Manage Block</b> → выбрать блок → <b>I Want To → Posting Master</b></p></div>
+    <div class="card"><h3>✅ Подтверждение</h3><p>«You are about to create an additional PM reservation» → <b>Yes</b> → <b>Go to Posting Master</b> — Reservation Presentation для правок</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:2.5vh">
+    <div class="card"><h3>💳 Payment method</h3><p>По умолчанию — из блока (если не требуется валидация карты)</p></div>
+    <div class="card"><h3>🔒 Fixed Rate</h3><p>При control Always Used Fixed Rate — PM создаётся с Fixed Rate отмеченным</p></div>
+    <div class="card"><h3>🔁 Заряды на PM</h3><p>Routing: Room routing → PM-бронь. Заряды участников летят на мастер-счёт</p></div>
+  </div>
+  <div class="hook">💬 «Порядок жизни группы: Block → Pickup (брони участников) → PM → routing участников на PM → сводный счёт компании.»</div>
+  <div class="note"><b>Показать:</b> Manage Block → выбрать тестовый блок → I Want To → Posting Master → Yes → Go to Posting Master. В UAT блок можно взять из прошлой сессии или создать новый.</div>
+</section>
+
+<!-- 26 PM vs HPA -->
+<section class="slide">
+  <div class="kicker">15:45 · Compare</div>
+  <h2>PM vs House Posting Account</h2>
+  <div class="grid g2">
+    <div class="card" style="border-top:6px solid var(--gold)"><h3>🏢 PM — Posting Master</h3><p>Привязан к <b>блоку</b> · сбор зарядов группы · rooming list template · создание: из Manage Block</p><p style="margin-top:1vh">Сценарий: конференция, компания платит за 30 номеров разом</p></div>
+    <div class="card" style="border-top:6px solid var(--navy2)"><h3>🏠 House Posting Account</h3><p><b>Биллинг без проживания</b> · псевдо-room type без инвентаря · Always Checked In — вечный цикл (checkout → новая бронь → авто-check-in)</p><p style="margin-top:1vh">Сценарий: счёт отдела, сотрудника, корректировка выехавшего гостя</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🤝 Общее</h3><p>Оба — псевдо-брони, оба не занимают инвентарь, оба живут в Manage Reservation, оба принимают routing от других броней</p></div>
+    <div class="card"><h3>⚖️ Разница</h3><p>PM = групповой master (блок). HPA = постоянный внутренний счёт отеля. Разный повод создания — разный экран</p></div>
+  </div>
+  <div class="note"><b>Скажи:</b> «Вопрос на квиз: чем PM отличается от House Account? PM рождается из блока и живёт с группой, House Account — бессрочный внутренний счёт.»</div>
+</section>
+
+<!-- 27 P4 PRACTICE -->
+<section class="slide practice">
+  <div class="kicker">Practice 4 · 16:15</div>
+  <h2>🚀 Практика: PM для блока</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Blocks → Manage Block → найти свой блок из обзора (или создать новый на 2 ночи)</div></div>
+    <div class="check"><div class="num">2</div><div>I Want To → <b>Posting Master</b> → Yes → Go to Posting Master</div></div>
+    <div class="check"><div class="num">3</div><div>На брони-участнике блока: Routing Instructions → Type = <b>Room</b> → выбрать PM-бронь</div></div>
+    <div class="check"><div class="num">4</div><div>Routing Code: RT (Room & Tax) → Save</div></div>
+    <div class="check"><div class="num">5</div><div>Запостить тестовый room charge на участника → проверить: charge на PM?</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Заряд участника виден на мастер-счёте PM — +15 очков</div></div>
+  </div>
+  <div class="note"><b>Следи:</b> если rate code блока не имеет 0.00 для PM room type — UAT выдаст ошибку. Это и есть правило 0.00 в действии: покажи всей группе, разберите.</div>
+</section>
+
+<!-- 28 CHECKOUT FLOW -->
+<section class="slide">
+  <div class="kicker">16:40 · Checkout</div>
+  <h2>7 шагов <span class="accent">закрытия счёта</span></h2>
+  <div class="grid g4">
+    <div class="card"><div class="badge">1</div><p><b>Charges</b> — все заряды на месте</p></div>
+    <div class="card"><div class="badge">2</div><p><b>Adjustments</b> — коррекции (если нужны)</p></div>
+    <div class="card"><div class="badge">3</div><p><b>Discounts</b> — скидки</p></div>
+    <div class="card"><div class="badge">4</div><p><b>Tax Exemption</b> — льготы по налогу</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:2.4vh">
+    <div class="card"><div class="badge gold">5</div><p><b>Payment</b> — оплата каждого окна (баланс → 0)</p></div>
+    <div class="card"><div class="badge gold">6</div><p><b>Interim Folio</b> — предпросмотр/печать фолио гостю</p></div>
+    <div class="card"><div class="badge gold">7</div><p><b>Checkout</b> — при нулевом балансе всех окон</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>💳 Settle and Send Folio</h3><p>Оплата + фолио одним действием. Повторить для каждого окна с балансом. Все нули → <b>Checkout Now</b></p></div>
+    <div class="card"><h3>📋 Условие статуса</h3><p>Полный checkout требует <b>Departure</b>. Не-Departure — «сократить счёт» (shorten), не полный checkout</p></div>
+  </div>
+  <div class="note"><b>Скажи:</b> «Порядок не случайный: сначала правим базу (charges → adjustments → discounts → tax), только потом деньги. Иначе платим дважды.» Settle по умолчанию подставляет payment method из PI окна.</div>
+</section>
+
+<!-- 29 EOD RULES -->
+<section class="slide">
+  <div class="kicker">17:05 · Night Audit</div>
+  <h2>До/после EOD — <span class="accent">золотые правила</span></h2>
+  <div class="grid g3">
+    <div class="card" style="border-top:6px solid var(--green)"><h3>✅ До EOD</h3><p>Даты · номер · тариф · коды · routing · rate code — редактируемо. Платежи — refund только</p></div>
+    <div class="card" style="border-top:6px solid var(--red)"><h3>❌ После EOD</h3><p>Вчерашний день запечатан. Суммы прошлого — <b>только Adjustment</b> (оригинал остаётся, reason обязателен)</p></div>
+    <div class="card" style="border-top:6px solid var(--gold)"><h3>⚠️ Спец-случаи</h3><p>No-Show после EOD → <b>Reinstate</b> (новая бронь, оригинал в статистике). Due Out не выехал → EOD halt: checkout или extend ДО аудита</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🚫 Routing смотрит вперёд</h3><p>Изменение routing влияет только на <b>будущие</b> проводки. Прошлые заряды не переезжают — их переносить руками (Transfer Posting)</p></div>
+    <div class="card"><h3>💰 Платежи перманентны</h3><p>Всегда. В любой день. Только refund/reverse. Удаление платежа — невозможно по построению</p></div>
+  </div>
+  <div class="hook">💬 «Хором: Редактируй до EOD. Adjustment для прошлого. Платежи перманентны. Routing влияет только на будущее.»</div>
+  <div class="note"><b>Формат:</b> проговорить 4 правила хором — они будут в квизе B и в реальной смене каждое утро. Night Audit = финансовая граница дня.</div>
+</section>
+
+<!-- 30 QUIZ B -->
+<section class="slide">
+  <div class="kicker">17:25 · Quiz B</div>
+  <h2>⚡ Квиз B: PM, фискал, EOD</h2>
+  <div class="quiz-hint">Клик по карточке — ответ. Финальные очки перед подведением итогов.</div>
+  <div class="quiz-wrap">
+    <div class="q"><div class="q-num">1</div><div class="q-text">Что такое Posting Master?</div><div class="a">Псевдо-бронь блока: сборный master-счёт группы + шаблон для rooming list</div></div>
+    <div class="q"><div class="q-num">2</div><div class="q-text">Цена rate code для PM room type?</div><div class="a">0.00 — без нулевой цены PM не создастся</div></div>
+    <div class="q"><div class="q-num">3</div><div class="q-text">Как баланс окна попадает в City Ledger?</div><div class="a">Settlement методом Direct Bill → инвойс в AR при EOD (Payee с AR Account)</div></div>
+    <div class="q"><div class="q-num">4</div><div class="q-text">Генерирует ли DB фискальный чек?</div><div class="a">Нет — деньги на стойке не двигаются, это перенос в A/R</div></div>
+    <div class="q"><div class="q-num">5</div><div class="q-text">Когда постятся Fixed Charges?</div><div class="a">Автоматически в EOD по frequency (Once/Daily/Weekly…)</div></div>
+    <div class="q"><div class="q-num">6</div><div class="q-text">Можно ли удалить платёж?</div><div class="a">НЕТ — никогда. Только refund/reverse</div></div>
+    <div class="q"><div class="q-num">7</div><div class="q-text">Ошибка в вчерашнем тарифе после EOD?</div><div class="a">Adjustment с reason — оригинал остаётся в audit trail</div></div>
+    <div class="q"><div class="q-num">8</div><div class="q-text">Полный checkout требует какой статус?</div><div class="a">Departure. Не-Departure — сокращение счёта (shorten)</div></div>
+  </div>
+  <div class="note"><b>Формат:</b> финальный квиз — очки удвоенные, это решает Team Challenge трёх дней. После — финальный слайд и итоги.</div>
+</section>
+
+<!-- 31 MISTAKES -->
+<section class="slide">
+  <div class="kicker">17:35 · Мины</div>
+  <h2>Топ ошибок биллинга — <span class="accent">не наступать</span></h2>
+  <div class="grid g3">
+    <div class="card"><div class="badge red">1</div><p><b>Прямая вместо депозита.</b> Есть шанс частичного возврата — постим депозит</p></div>
+    <div class="card"><div class="badge red">2</div><p><b>Adjustment не в своём окне.</b> Только Adjustments — иначе сломан audit trail</p></div>
+    <div class="card"><div class="badge red">3</div><p><b>Удаление charge.</b> Никогда. Минус-adjustment с причиной</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:2.4vh">
+    <div class="card"><div class="badge red">4</div><p><b>Скидка в чужой смене.</b> Должна дожить до окна закрывающего кассира</p></div>
+    <div class="card"><div class="badge red">5</div><p><b>Группа без PM.</b> 30 фолио вручную вместо одного master-счёта</p></div>
+    <div class="card"><div class="badge red">6</div><p><b>Payee без AR Account.</b> City Ledger settlement упадёт в самый неподходящий момент</p></div>
+  </div>
+  <div class="warn"><b>Бонус-мина:</b> confidential окно 2–8 напечатали по привычке «все фолио сразу». Проверяй чекбокс Confidential перед печатью пачки.</div>
+  <div class="note"><b>Скажи:</b> «Каждая из этих шести — реальный кейс из отелей. Все шесть лечатся одной привычкой: проверяй окно, payee и статус ДО постинга.»</div>
+</section>
+
+<!-- 32 FINAL -->
+<section class="slide">
+  <div class="kicker">17:40 · Финал</div>
+  <h2>Billing — покорён 🎉</h2>
+  <div class="grid g3">
+    <div class="card"><h3>📌 Запомнить</h3><p>8 окон · Payee решает · PI до check-in · Платежи перманентны · PM = master группы</p></div>
+    <div class="card"><h3>🏠 Домашка</h3><p>Полный сценарий в UAT: бронь + routing + PI + deposit + тестовый checkout со всеми 7 шагами</p></div>
+    <div class="card"><h3>📅 Следующий шаг</h3><p>Front Desk: Check-in · Check-out · No-Show · cashiering — на этой базе всё будет легко</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🏆 Итоги Team Challenge</h3><p>Три дня, 4 команды, один победитель. Счёт — клавиша G. Аплодисменты обязательны.</p></div>
+    <div class="card"><h3>🎁 Раздаём</h3><p>Quick Reference billing · карточки PM/PI · ваши UAT-сценарии ждут проверку в следующей сессии</p></div>
+  </div>
+  <div class="note"><b>Q&amp;A:</b> «Ситуации с реальной стойки — особенно возвраты и City Ledger. Разбор кейсов — лучшее закрепление.» Завершить к 18:00.</div>
+</section>
+
+<!-- 33 THANK YOU -->
+<section class="slide dark">
+  <div class="big-emoji">🙏</div>
+  <h2>Շնորհակալություն!</h2>
+  <p>Спасибо за день. Счета собраны, окна настроены.<br>Ваши фолио сходятся в ноль — как часы.</p>
+  <div class="time-badge">OPERA Cloud · Ramada Yerevan · 01.12.2026</div>
+</section>
+
+</div><!-- /deck -->
+
+<!-- chrome -->
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="brand">OPERA CLOUD TRAINING · RAMADA YEREVAN · BILLING</div>
+<div class="help" id="help">
+  <b>←/Space</b> — вперёд · <b>→</b> — назад<br>
+  <b>N</b> — подсказки спикера · <b>G</b> — счёт команд<br>
+  <b>F</b> — полный экран · <b>H</b> — скрыть эту подсказку
+</div>
+
+<div class="overlay" id="scoreOverlay">
+  <div class="panel">
+    <h3 style="margin-bottom:2vh">🏆 Счёт команд</h3>
+    <div class="sb" id="sbOverlay">
+      <div class="team"><div class="t-name">Team 1</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(0,-5)">−5</button> <button class="btn gold" onclick="addScore(0,5)">+5</button></div>
+      <div class="team"><div class="t-name">Team 2</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(1,-5)">−5</button> <button class="btn gold" onclick="addScore(1,5)">+5</button></div>
+      <div class="team"><div class="t-name">Team 3</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(2,-5)">−5</button> <button class="btn gold" onclick="addScore(2,5)">+5</button></div>
+      <div class="team"><div class="t-name">Team 4</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(3,-5)">−5</button> <button class="btn gold" onclick="addScore(3,5)">+5</button></div>
+    </div>
+    <div style="margin-top:2.5vh;text-align:right"><button class="btn ghost" onclick="document.getElementById('scoreOverlay').classList.remove('show')">Закрыть (G)</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== deck engine ===== */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const progress=document.getElementById('progress');
+const counter=document.getElementById('counter');
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  progress.style.width=((cur+1)/slides.length*100)+'%';
+  counter.textContent=(cur+1)+' / '+slides.length;
+  stopAllTimers();
+}
+function next(){show(cur+1)}
+function prev(){show(cur-1)}
+
+/* quiz reveal */
+document.querySelectorAll('.q').forEach(q=>{
+  q.addEventListener('click',e=>{e.stopPropagation();q.classList.toggle('open')});
+});
+
+/* click-advance (ignore interactive zones) */
+document.addEventListener('click',e=>{
+  if(e.target.closest('.q,.timer,button,.overlay,.t-name,[contenteditable]'))return;
+  next();
+});
+
+/* keys */
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('[contenteditable]'))return;
+  switch(e.key){
+    case 'ArrowRight':case ' ':case 'PageDown':e.preventDefault();next();break;
+    case 'ArrowLeft':case 'PageUp':e.preventDefault();prev();break;
+    case 'Home':show(0);break;
+    case 'End':show(slides.length-1);break;
+    case 'n':case 'N':case 'т':case 'Т':document.body.classList.toggle('notes');break;
+    case 'g':case 'G':case 'п':case 'П':document.getElementById('scoreOverlay').classList.toggle('show');renderScores();break;
+    case 'f':case 'F':case 'а':case 'А':document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();break;
+    case 'h':case 'H':case 'р':case 'Р':document.getElementById('help').classList.toggle('show');break;
+    case 'Escape':document.getElementById('scoreOverlay').classList.remove('show');document.getElementById('help').classList.remove('show');break;
+  }
+});
+
+/* ===== timers ===== */
+let audioCtx=null;
+function beep(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    o.frequency.value=880;o.type='sine';
+    g.gain.setValueAtTime(.3,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.5);
+    o.start();o.stop(audioCtx.currentTime+.5);
+  }catch(err){}
+}
+const timers=[];
+document.querySelectorAll('.timer').forEach(t=>{
+  const total=parseInt(t.dataset.min||'10',10)*60;
+  const disp=t.querySelector('.t-display'),lab=t.querySelector('.t-label');
+  const st={t,el:disp,label:lab,total,rem:total,int:null,run:false};
+  timers.push(st);
+  t.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(st.run){clearInterval(st.int);st.run=false;lab.textContent='пауза';return}
+    st.run=true;lab.textContent='идёт...';
+    st.int=setInterval(()=>{
+      st.rem--;
+      if(st.rem<=0){clearInterval(st.int);st.run=false;st.rem=0;st.t.classList.remove('running');st.t.classList.add('done');lab.textContent='время!';beep();return}
+      render(st);
+    },1000);
+    st.t.classList.add('running');
+  });
+  render(st);
+  function render(s){
+    const m=String(Math.floor(s.rem/60)).padStart(2,'0'),sec=String(s.rem%60).padStart(2,'0');
+    s.el.textContent=m+':'+sec;
+  }
+});
+function stopAllTimers(){timers.forEach(s=>{if(s.int)clearInterval(s.int);s.run=false;if(s.label)s.label.textContent='клик = старт'})}
+
+/* ===== scoreboard ===== */
+let scores=[0,0,0,0],names=['Team 1','Team 2','Team 3','Team 4'];
+try{const saved=JSON.parse(localStorage.getItem('ramada_billing_scores')||'null');if(saved){scores=saved.s;saved.n&&(names=saved.n)}}catch(e){}
+function saveScores(){try{localStorage.setItem('ramada_billing_scores',JSON.stringify({s:scores,n:names}))}catch(e){}}
+function renderScores(){
+  document.querySelectorAll('#sbOverlay .team').forEach((el,i)=>{
+    el.querySelector('.t-score').textContent=scores[i];
+    el.querySelector('.t-name').textContent=names[i];
+  });
+}
+function addScore(i,d){scores[i]+=d;saveScores();renderScores();}
+renderScores();
+
+/* init */
+show(0);
+setTimeout(()=>document.getElementById('help').classList.add('show'),1200);
+setTimeout(()=>document.getElementById('help').classList.remove('show'),6000);
+</script>
+</body>
+</html>
