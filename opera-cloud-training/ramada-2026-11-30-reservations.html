@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERA Cloud Training — Ramada Yerevan — 30 Nov 2026 — Reservations</title>
+<style>
+:root{
+  --navy:#16263f; --navy2:#1f3557; --navy3:#0e1a2e;
+  --gold:#f0a500; --gold-soft:#ffd166; --gold-dim:#b07d00;
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1c2333; --muted:#5a6478;
+  --red:#d62828; --red-soft:#ffe3e3; --green:#2a9d8f; --green-soft:#e0f2ef;
+  --shadow:0 10px 30px rgba(22,38,63,.10);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--navy3)}
+body{font-family:'Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+
+/* ===== deck ===== */
+.deck{position:relative;width:100vw;height:100vh}
+.slide{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  padding:5.5vh 6vw 9vh;background:var(--bg);
+  background-image:radial-gradient(1200px 600px at 85% -10%, rgba(240,165,0,.08), transparent 60%),
+                   radial-gradient(900px 500px at -5% 110%, rgba(31,53,87,.08), transparent 55%);
+}
+.slide.active{display:flex;animation:slidein .35s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.kicker{font-size:clamp(.7rem,1.6vh,1rem);letter-spacing:.22em;text-transform:uppercase;color:#8a6a00;font-weight:700;margin-bottom:1.4vh}
+h2{font-size:clamp(1.9rem,5.6vh,4.3rem);font-weight:800;color:var(--navy);line-height:1.08;margin-bottom:3vh}
+h2 .accent{color:var(--gold-dim)}
+.sub{font-size:clamp(1rem,2.6vh,1.6rem);color:var(--muted);margin-bottom:3vh;max-width:70ch}
+
+.grid{display:grid;gap:2.4vh}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:var(--radius);padding:3vh 2.2vw;box-shadow:var(--shadow);border:1px solid rgba(22,38,63,.14)}
+.card h3{font-size:clamp(1.05rem,2.8vh,1.7rem);color:var(--navy);margin-bottom:1.2vh;font-weight:700}
+.card p,.card li{font-size:clamp(.85rem,2.2vh,1.25rem);color:var(--muted);line-height:1.45}
+.card ul{padding-left:1.2em}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:.35em 1em;font-size:clamp(.65rem,1.7vh,.95rem);font-weight:700;letter-spacing:.06em;margin-bottom:1.2vh}
+.badge.gold{background:var(--gold);color:var(--navy)}
+.badge.red{background:var(--red)}
+.badge.green{background:var(--green)}
+
+.warn{border-left:6px solid var(--red);background:var(--red-soft);border-radius:12px;padding:2vh 1.6vw;margin-top:2.5vh}
+.warn b{color:var(--red)}
+.warn,.warn p{font-size:clamp(.9rem,2.4vh,1.3rem)}
+.hook{border-left:6px solid var(--gold);background:#fff7e0;border-radius:12px;padding:2vh 1.6vw;margin-top:2.5vh;font-style:italic;color:#7a5b00;font-size:clamp(.9rem,2.4vh,1.3rem)}
+
+/* cover */
+.cover{justify-content:center;align-items:flex-start;background:linear-gradient(135deg,var(--navy3) 0%,var(--navy) 55%,var(--navy2) 100%)}
+.cover .logo{color:var(--gold);font-weight:800;letter-spacing:.3em;font-size:clamp(.9rem,2.4vh,1.4rem);margin-bottom:2.5vh}
+.cover h1{color:#fff;font-size:clamp(2.6rem,8.5vh,6.5rem);font-weight:800;line-height:1.02;margin-bottom:2.5vh}
+.cover h1 span{color:var(--gold)}
+.cover .meta{color:#c6d2e8;font-size:clamp(1rem,2.8vh,1.7rem);line-height:1.7}
+.cover .meta b{color:#fff}
+.cover .chips{margin-top:4vh;display:flex;gap:1vw;flex-wrap:wrap}
+.chip{border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.5em 1.4em;font-size:clamp(.75rem,2vh,1.1rem)}
+.chip.gold{border-color:var(--gold);color:var(--gold)}
+
+/* dark slides: break/lunch/final */
+.dark{background:linear-gradient(135deg,var(--navy3),var(--navy2));justify-content:center;align-items:center;text-align:center}
+.dark .big-emoji{font-size:clamp(4rem,16vh,10rem);margin-bottom:3vh}
+.dark h2{color:#fff;margin-bottom:1.5vh;text-align:center}
+.dark p{color:#c6d2e8;font-size:clamp(1rem,3vh,1.8rem);line-height:1.6}
+.dark .time-badge{display:inline-block;margin-top:3vh;background:var(--gold);color:var(--navy);font-weight:800;border-radius:14px;padding:.6em 1.6em;font-size:clamp(1rem,3.2vh,1.9rem)}
+.dark .kicker{color:var(--gold)}
+
+/* practice slides */
+.practice{background:linear-gradient(160deg,#f0faf7 0%,var(--bg) 45%)}
+.practice .kicker{color:var(--green)}
+.practice h2{color:#17706a}
+.checklist{display:flex;flex-direction:column;gap:1.6vh}
+.check{display:flex;align-items:flex-start;gap:1vw;background:var(--card);border-radius:14px;padding:1.8vh 1.4vw;box-shadow:var(--shadow);font-size:clamp(.9rem,2.5vh,1.35rem)}
+.check .num{flex:0 0 auto;width:2em;height:2em;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em;margin-top:.15em}
+.timer{
+  position:absolute;top:5.5vh;right:6vw;text-align:center;background:var(--card);
+  border-radius:20px;padding:1.6vh 1.4vw;box-shadow:var(--shadow);border:2px solid var(--green);cursor:pointer;user-select:none
+}
+.timer .t-display{font-size:clamp(1.5rem,4.5vh,2.8rem);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer .t-label{font-size:clamp(.6rem,1.5vh,.85rem);letter-spacing:.15em;text-transform:uppercase;color:var(--green);font-weight:700}
+.timer.running{border-color:var(--gold);animation:pulse 2s infinite}
+.timer.done{border-color:var(--red);background:var(--red-soft)}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,165,0,.15)}}
+
+/* quiz */
+.quiz-wrap{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:1.8vh;flex:1;align-content:stretch;overflow:auto}
+.q{background:var(--card);border-radius:14px;padding:2.6vh 1.4vw;box-shadow:var(--shadow);cursor:pointer;position:relative;border:1px solid rgba(22,38,63,.16)}
+.q:hover{border-color:var(--gold)}
+.q .q-text{font-size:clamp(.95rem,2.6vh,1.45rem);font-weight:700;color:var(--navy);margin-bottom:1vh;padding-right:1.6em}
+.q .q-num{position:absolute;top:1.4vh;left:1.2vw;background:var(--navy);color:#fff;border-radius:8px;font-weight:800;font-size:clamp(.65rem,1.6vh,.85rem);padding:.15em .5em}
+.q .q-text{margin-left:2.2em}
+.q .a{display:none;background:var(--gold-soft);color:#5d4400;border-radius:10px;padding:1vh .8vw;font-size:clamp(.8rem,2.1vh,1.1rem);font-weight:700}
+.q.open .a{display:block;animation:slidein .25s ease}
+.q.open{border-color:var(--gold)}
+.quiz-hint{font-size:clamp(.7rem,1.9vh,1rem);color:var(--muted);margin-bottom:2vh}
+
+/* agenda */
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.agenda .mod{background:var(--card);border-radius:var(--radius);padding:2.4vh 1.6vw;box-shadow:var(--shadow)}
+.agenda .mod h3{color:var(--navy);font-size:clamp(1rem,2.8vh,1.5rem);margin-bottom:1.6vh}
+.agenda .row{display:flex;justify-content:space-between;gap:1vw;padding:.9vh 0;border-bottom:1px dashed rgba(22,38,63,.12);font-size:clamp(.75rem,2.1vh,1.15rem)}
+.agenda .row:last-child{border-bottom:none}
+.agenda .row .t{color:var(--gold-dim);font-weight:800;white-space:nowrap}
+.agenda .row .n{color:var(--ink)}
+
+/* scoreboard slide */
+.sb{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw}
+.team{background:var(--card);border-radius:var(--radius);padding:3.2vh 1vw;text-align:center;box-shadow:var(--shadow);border-top:6px solid var(--gold);border:1px solid rgba(22,38,63,.14);border-top:6px solid var(--gold)}
+.team .t-name{font-size:clamp(.8rem,2.2vh,1.1rem);font-weight:800;color:var(--navy);margin-bottom:1vh;outline:none}
+.team .t-score{font-size:clamp(2.2rem,7vh,4rem);font-weight:800;color:var(--gold-dim);margin-bottom:1vh}
+
+/* case study replica */
+.case{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(22,38,63,.14);overflow:hidden;margin-top:1vh}
+.case .case-top{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy);color:#fff}
+.case .case-top div{padding:1.6vh 1.2vw;border-right:1px solid rgba(255,255,255,.12)}
+.case .case-top div:last-child{border-right:none}
+.case .case-top .lbl{font-size:clamp(.6rem,1.5vh,.8rem);letter-spacing:.12em;text-transform:uppercase;color:#9fb3d4;font-weight:700}
+.case .case-top .val{font-size:clamp(.85rem,2.3vh,1.25rem);font-weight:800;color:#fff}
+.case .case-top .val.gold{color:var(--gold)}
+.case .case-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.case .case-grid div{padding:1.4vh 1.2vw;border-right:1px solid rgba(22,38,63,.08)}
+.case .case-grid div:last-child{border-right:none}
+.case .case-grid .lbl{font-size:clamp(.55rem,1.4vh,.75rem);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.4vh}
+.case .case-grid .val{font-size:clamp(.8rem,2vh,1.05rem);color:var(--ink);font-weight:600}
+.case .case-audit{padding:1vh 1.2vw;background:#f2f4fa;font-size:clamp(.6rem,1.6vh,.85rem);color:var(--muted)}
+
+/* chrome */
+.progress{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);z-index:60;transition:width .3s}
+.counter{position:fixed;right:2vw;bottom:2.4vh;color:#fff;background:var(--navy);padding:.3em 1em;border-radius:999px;font-weight:700;font-size:clamp(.7rem,1.9vh,.95rem);z-index:60;opacity:.85}
+.brand{position:fixed;left:2vw;bottom:2.4vh;z-index:60;font-size:clamp(.6rem,1.7vh,.85rem);color:var(--muted);letter-spacing:.1em;font-weight:600}
+.dark ~ .brand,.cover ~ .brand{color:#fff}
+body.notes .note{display:block}
+.note{
+  display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:9vh;max-width:80vw;
+  background:#fffbe6;border:2px solid var(--gold);border-radius:14px;padding:1.8vh 1.6vw;z-index:70;
+  font-size:clamp(.75rem,2vh,1rem);color:#5d4400;box-shadow:0 12px 40px rgba(0,0,0,.25);line-height:1.5
+}
+.note b{color:var(--navy)}
+.overlay{position:fixed;inset:0;background:rgba(14,26,46,.55);backdrop-filter:blur(3px);z-index:80;display:none;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.overlay .panel{background:var(--card);border-radius:24px;padding:4vh 4vw;max-width:70vw;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.btn{border:none;border-radius:12px;padding:.6em 1.4em;font-weight:800;cursor:pointer;font-size:clamp(.8rem,2.2vh,1.05rem)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--muted);border:1.5px solid rgba(22,38,63,.2)}
+.help{display:none;position:fixed;top:2vh;right:2vw;background:var(--navy);color:#fff;border-radius:12px;padding:1.4vh 1.4vw;z-index:70;font-size:clamp(.65rem,1.8vh,.9rem);line-height:1.8;box-shadow:var(--shadow)}
+.help.show{display:block}
+.help b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- 01 COVER -->
+<section class="slide cover">
+  <div class="logo">OPERA CLOUD · TRAINING DAY · SESSION 2</div>
+  <h1>Резервации<br><span>Module 02 · Bookings</span></h1>
+  <div class="meta">
+    <b>Ramada Yerevan</b><br>
+    Monday · 30 November 2026 · 09:00<br>
+    Trainer: Karlen Abelyan · HRS International
+  </div>
+  <div class="chips">
+    <div class="chip gold">Environment: UAT</div>
+    <div class="chip">Module 02 — Reservations</div>
+    <div class="chip">Team Challenge continues</div>
+  </div>
+  <div class="note"><b>Open:</b> «Barev! С возвращением! В пятницу мы построили фундамент — профили. Сегодня — главное блюдо: брони. К концу дня каждый создаст бронь, назначит номер, настроит routing и survives квизы.»</div>
+</section>
+
+<!-- 02 WELCOME + RECAP -->
+<section class="slide">
+  <div class="kicker">09:00 · Welcome</div>
+  <h2>Рекап пятницы + план дня</h2>
+  <div class="grid g3">
+    <div class="card"><div class="badge gold">Помним</div><h3>Профили</h3><p>6 типов · поиск до создания · relationships · negotiated rates</p></div>
+    <div class="card"><div class="badge gold">Умеем</div><h3>Бронь из профиля</h3><p>Book Reservation — данные подставляются сами</p></div>
+    <div class="card"><div class="badge gold">Сегодня</div><h3>Резервации</h3><p>Look To Book · Overview · Stay Details · Billing · Routing · Room Diary</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🏆 Team Challenge</h3><p>Команды те же. Счёт пятницы не забыт — сегодня очки за практики и квизы.</p></div>
+    <div class="card"><h3>⚠️ Напоминание</h3><p>Работаем в UAT. Цветная полоса — проверить перед началом.</p></div>
+  </div>
+  <div class="hook">💬 «В пятницу был фундамент. Сегодня — стены дома: каждая бронь стоит на профиле, а каждый счёт — на брони.»</div>
+  <div class="note"><b>Скажи:</b> быстро опросить рекап по кругу (по одному факту от каждого). Проверить, что все в UAT. Счёт команд — клавиша G.</div>
+</section>
+
+<!-- 03 AGENDA -->
+<section class="slide">
+  <div class="kicker">Agenda</div>
+  <h2>Расписание дня</h2>
+  <div class="agenda">
+    <div class="mod">
+      <h3>🌅 Утро — создание и навигация</h3>
+      <div class="row"><span class="t">09:10</span><span class="n">Вкладка Bookings · Look To Book</span></div>
+      <div class="row"><span class="t">09:45</span><span class="n">🚀 Практика: создаём бронь</span></div>
+      <div class="row"><span class="t">10:05</span><span class="n">Manage Reservation · Overview</span></div>
+      <div class="row"><span class="t">10:40</span><span class="n">🚀 Практика: поиск и тур</span></div>
+      <div class="row"><span class="t">11:10</span><span class="n">I Want To · Stay Details · Room Details</span></div>
+      <div class="row"><span class="t">12:05</span><span class="n">🚀 Практика: назначение номера</span></div>
+      <div class="row"><span class="t">12:20</span><span class="n">Rate Info · Daily Details</span></div>
+      <div class="row"><span class="t">12:45</span><span class="n">⚡ Quiz A · 🍽 Обед</span></div>
+    </div>
+    <div class="mod">
+      <h3>🌆 День — управление и биллинг</h3>
+      <div class="row"><span class="t">13:55</span><span class="n">Notifications · 🚀 практика</span></div>
+      <div class="row"><span class="t">14:30</span><span class="n">Billing · Routing Instructions</span></div>
+      <div class="row"><span class="t">15:10</span><span class="n">🚀 Практика: routing на Window 2</span></div>
+      <div class="row"><span class="t">15:40</span><span class="n">Fixed Charges · House Posting Account</span></div>
+      <div class="row"><span class="t">16:15</span><span class="n">До/после Night Audit ⚠️ · ⚡ Quiz B</span></div>
+      <div class="row"><span class="t">16:45</span><span class="n">Blocks · Room Diary · 🚀 практика</span></div>
+      <div class="row"><span class="t">17:25</span><span class="n">🏆 Финал · Q&A</span></div>
+      <div class="row"><span class="t">17:55</span><span class="n">Конец</span></div>
+    </div>
+  </div>
+  <div class="note"><b>Скажи:</b> «Два квиза, семь практик, много биллинга. Самый важный блок — 16:15: правила Night Audit. Его нельзя пропустить.»</div>
+</section>
+
+<!-- 04 BOOKINGS OVERVIEW -->
+<section class="slide">
+  <div class="kicker">09:10 · Bookings</div>
+  <h2>Вкладка <span class="accent">Bookings</span> — центр броней</h2>
+  <div class="grid g4">
+    <div class="card" style="border-top:6px solid var(--gold)"><div class="badge gold">Reservations</div><p>Manage Reservation + Look To Book — создание, поиск, управление</p></div>
+    <div class="card"><h3>📅 Room Diary</h3><p>Визуальная диаграмма номеров и броней по датам</p></div>
+    <div class="card"><h3>👥 Blocks</h3><p>Групповые блоки: свадьбы, конференции, туры</p></div>
+    <div class="card"><h3>🧭 GRC</h3><p>Group Rooms Control — ежедневная сводка по блокам</p></div>
+  </div>
+  <div class="hook">💬 «Bookings = всё, что происходит ДО заезда. Check-in и check-out — соседняя вкладка Front Desk, третья сессия.»</div>
+  <div class="note"><b>Показать:</b> Bookings в top menu → открыть каждое подменю и закрыть. Только обзор, не углубляться. В пятницу бронировали из профиля — сегодня полный цикл.</div>
+</section>
+
+<!-- 05 LOOK TO BOOK -->
+<section class="slide">
+  <div class="kicker">09:20 · Look To Book</div>
+  <h2>Look To Book — создание брони</h2>
+  <div class="grid g3">
+    <div class="card"><h3>1️⃣ Поиск</h3><p>Arrival Date · Nights · Adults · Children · Room Type → Search</p></div>
+    <div class="card"><h3>2️⃣ Выбор</h3><p>Available types + тарифы → выбрать rate → Continue</p></div>
+    <div class="card"><h3>3️⃣ Гость и тариф</h3><p>Профиль (найти существующий!) · Rate Code · Packages → Confirm</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🛡 Guaranteed vs 6PM Hold</h3><p>Guaranteed — бронь живёт при незаезде (карта/депозит). 6PM — отменяется в release time.</p></div>
+    <div class="card"><h3>📉 Turnaway</h3><p><b>Denial</b> — мест нет · <b>Regret</b> — места есть, гость отказался. Статистика потерянного бизнеса.</p></div>
+  </div>
+  <div class="warn"><b>Confirmation Number</b> — паспорт брони. Генерируется автоматически: запишите его. По нему гость найдёт бронь быстрее, чем по имени.</div>
+  <div class="note"><b>Показать:</b> Single Segment → даты +3 дня, 2 ночи, 1 adult → Search → rate → Continue → профиль (не завершать!) → Rate Code → закрыть. Подчеркнуть: ВСЕГДА искать существующий профиль.</div>
+</section>
+
+<!-- 06 P1 -->
+<section class="slide practice">
+  <div class="kicker">Practice 1 · 09:45</div>
+  <h2>🚀 Практика: создаём бронь</h2>
+  <div class="timer" data-min="20"><div class="t-display">20:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Look To Book → Single Segment: заезд +3 дня, 2 ночи, 1 adult</div></div>
+    <div class="check"><div class="num">2</div><div>Search → выбрать Room Type и rate → Continue</div></div>
+    <div class="check"><div class="num">3</div><div>НАЙТИ свой профиль из пятницы (не создавать новый!)</div></div>
+    <div class="check"><div class="num">4</div><div>Rate Code → Packages (если есть) → Confirm</div></div>
+    <div class="check"><div class="num">5</div><div>Записать Confirmation Number на бумагу</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Первая команда с confirmation number — +15 очков</div></div>
+  </div>
+  <div class="note"><b>Следи:</b> главное — не плодим дубликаты профилей. Кто создаёт новый профиль вместо поиска — минус настроение тренера.</div>
+</section>
+
+<!-- 07 MANAGE RESERVATION SEARCH -->
+<section class="slide">
+  <div class="kicker">10:05 · Manage Reservation</div>
+  <h2>Поиск броней — Manage Reservation</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🔎 По критериям</h3><p>Name · Confirmation Number · даты · Room Type · Reservation Type · Status</p></div>
+    <div class="card"><h3>⚡ Быстрый путь</h3><p>Confirmation Number — один номер → точная бронь</p></div>
+    <div class="card"><h3>🖱 Открытие</h3><p>Клик по confirmation number → Reservation Overview</p></div>
+  </div>
+  <div class="hook">💬 «Гость звонит: “я у вас забронирован”. Не спрашивайте имя — спрашивайте confirmation number. Одно имя — десять Ивановых.»</div>
+  <div class="note"><b>Показать:</b> поиск по Confirmation Number (200576543267 из кейса) → поиск по имени → сравнить количество результатов → фильтр Status = Arrival.</div>
+</section>
+
+<!-- 08 RESERVATION OVERVIEW CASE -->
+<section class="slide">
+  <div class="kicker">10:15 · Reservation Overview</div>
+  <h2>Overview — живой пример из UAT</h2>
+  <div class="case">
+    <div class="case-top">
+      <div><div class="lbl">Confirmation Number</div><div class="val">200576543267</div></div>
+      <div><div class="lbl">Status</div><div class="val gold">Arrival</div></div>
+      <div><div class="lbl">Property</div><div class="val">77579 — BW Congress (UAT)</div></div>
+      <div><div class="lbl">Balance</div><div class="val">0.00 AMD</div></div>
+    </div>
+    <div class="case-grid">
+      <div><div class="lbl">Заезд / Выезд</div><div class="val">22.11 Sun → 23.11 Mon</div></div>
+      <div><div class="lbl">Номер</div><div class="val">9028 · 1 PM</div></div>
+      <div><div class="lbl">Тариф</div><div class="val">0.00 AMD · Fixed Rate ✗</div></div>
+      <div><div class="lbl">Block / Membership</div><div class="val">—</div></div>
+      <div><div class="lbl">VIP Level</div><div class="val">ROSEWOOD VIP</div></div>
+    </div>
+    <div class="case-audit">Guest: Tumanyan · Amazing Business LLC · Updated 27.11.2026 17:56 By SINARA.KARAPETYAN@77579E</div>
+  </div>
+  <div class="hook">💬 «Строка сводки отвечает на 4 вопроса: какая бронь, какой статус, где и должен ли гость денег. Balance 0.00 — гость пока ничего не должен.»</div>
+  <div class="note"><b>Показать на UAT:</b> найти бронь 200576543267 → Show More → 5 колонок деталей → Created/Updated аудит → Hide Unpopulated. VIP ROSEWOOD — особое отношение с первой секунды.</div>
+</section>
+
+<!-- 09 STATUSES + DETAIL LINKS -->
+<section class="slide">
+  <div class="kicker">10:25 · Overview</div>
+  <h2>Статусы и Detail Links</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Жизненный цикл брони</h3>
+      <p><span class="badge">Reservation</span> будущее · <span class="badge gold">Arrival</span> заезд сегодня · <span class="badge green">In House</span> живёт · <span class="badge green">Checked Out</span> уехал</p>
+      <p style="margin-top:1vh"><span class="badge red">Cancelled</span> отменена · <span class="badge red">No Show</span> не приехал · <span class="badge">Waitlist</span> лист ожидания</p>
+    </div>
+    <div class="card"><h3>4 секции Detail Links</h3>
+      <ul>
+        <li><b>Reservation</b> — Stay Details, Daily Details, Packages, Linked…</li>
+        <li><b>Notifications</b> — Notes, Alerts, Traces, Wakeup Call</li>
+        <li><b>Billing</b> — Payment Instructions, Fixed Charges, Routing</li>
+        <li><b>Profile</b> — Communication, Future &amp; Past Stays, Linked Profiles</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><b>Жирные бирюзовые ссылки</b> = есть данные. Число в скобках = сколько записей: Communication (3), Notes (1). Перед любым действием — проверь статус: Reserved и Arrived умеют разное.</div>
+  <div class="note"><b>Скажи:</b> «Статус Arrival значит: сегодня дата заезда. In House — уже заехал. От статуса зависит, какие кнопки вам доступны.»</div>
+</section>
+
+<!-- 10 P2 -->
+<section class="slide practice">
+  <div class="kicker">Practice 2 · 10:40</div>
+  <h2>🚀 Практика: поиск + тур по Overview</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Manage Reservation → своя бронь по Confirmation Number</div></div>
+    <div class="check"><div class="num">2</div><div>Повторить поиск по Name — сравнить результаты</div></div>
+    <div class="check"><div class="num">3</div><div>Show More → найти все 5 колонок деталей</div></div>
+    <div class="check"><div class="num">4</div><div>Hide Unpopulated → сравнить вид</div></div>
+    <div class="check"><div class="num">5</div><div>Проверить Created / Updated — кто и когда менял</div></div>
+    <div class="check"><div class="num">6</div><div>Перечислить вслух 4 секции Detail Links — 🏁 +10 очков</div></div>
+  </div>
+  <div class="note"><b>Контроль:</b> каждый проговаривает секции вслух. Notes (1), Communication (3) — числа в скобках видны у кейса.</div>
+</section>
+
+<!-- 11 BREAK -->
+<section class="slide dark">
+  <div class="big-emoji">☕</div>
+  <h2>Перерыв</h2>
+  <p>Кофе. Заскучаете — присаживайтесь за номера: в 11:10 меню I Want To.</p>
+  <div class="time-badge">10:55 → 11:10</div>
+</section>
+
+<!-- 12 I WANT TO -->
+<section class="slide">
+  <div class="kicker">11:10 · I Want To</div>
+  <h2>Меню <span class="accent">I Want To</span> — все действия</h2>
+  <div class="grid g4">
+    <div class="card"><h3>Modify / Update</h3><p>Assign Room · Check In · Link to a Reservation · Cancel Reservation · Hold Rooms · Select Another Profile</p></div>
+    <div class="card"><h3>Create</h3><p>Copy Reservation · Registration Card · Link Reservation · Pro-Forma Folio</p></div>
+    <div class="card"><h3>View</h3><p>Changes Log · Delivery History</p></div>
+    <div class="card"><h3>Go To</h3><p>Billing · Profile</p></div>
+  </div>
+  <div class="hook">💬 «I Want To — контекстное меню брони: у каждого статуса — свой набор. Copy Reservation — подарок для повторных гостей: новая бронь со всеми данными.»</div>
+  <div class="warn"><b>Cancel Reservation</b> — может быть с penalty: зависит от rate code и cancellation rules. Check In — на следующей сессии.</div>
+  <div class="note"><b>Показать:</b> открыть I Want To на кейсе → пройтись по 4 колонкам → Changes Log — история изменений: кто, что, когда. Registration Card и Pro-Forma Folio — показать генерацию.</div>
+</section>
+
+<!-- 13 STAY DETAILS -->
+<section class="slide">
+  <div class="kicker">11:25 · Stay Details</div>
+  <h2>Stay Details — три полосы</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Полоса 1 — Кто и когда</h3><p>Arrival · Nights · Departure / Adults · Children · Rooms* / Block Code · Room Type · Room Type to Charge · Room</p></div>
+    <div class="card"><h3>Полоса 2 — Почём</h3><p>Rate Code · Rate · Fixed Rate / Market Code / Source Code (+ Promotion, Discount)</p></div>
+    <div class="card"><h3>Полоса 3 — Детали</h3><p>Reservation Type · Origin · Arrival Time / Departure Time · Print Rate / Purpose of Stay · Booker's Name</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card" style="border-top:6px solid var(--red)"><h3>⚠️ Edit with Look To Book</h3><p>Изменение дат, типа номера или rate code — ТОЛЬКО через Look To Book: система проверяет availability.</p></div>
+    <div class="card"><h3>💡 Кнопки</h3><p>Edit — прямые правки · Edit with Look To Book — даты/тип/тариф · Edit Daily Details — по ночам</p></div>
+  </div>
+  <div class="note"><b>Показать:</b> Stay Details кейса → Edit → красные звёздочки обязательных полей → Arrival Time → Save. Rooms* — обязательное: multi-room делится до check-in. Room Type to Charge — для comp upgrades.</div>
+</section>
+
+<!-- 14 ROOM DETAILS -->
+<section class="slide">
+  <div class="kicker">11:45 · Room Details</div>
+  <h2>Назначение номера — Room Details</h2>
+  <div class="grid g3">
+    <div class="card" style="border-top:6px solid var(--green)"><div class="badge green">Inspected ONLY</div><p>Room Status: только Inspected можно назначать. Clean — недостаточно. Dirty — нельзя.</p></div>
+    <div class="card"><h3>🔎 Фильтры</h3><p>Room Type · Floor / Exclude Floor · Features / Exclude · Smoking · Connecting · Perfect Fit</p></div>
+    <div class="card"><h3>📅 Next Blocked Date</h3><p>Когда номер следующий раз занят. Выбирай пустой/дальний — гость продлит без room move.</p></div>
+  </div>
+  <div class="hook">💬 «Гость на 2 ночи, может продлить до 5. Room 301 блокируется на ночь 3, Room 305 — на ночь 10. Берём 305: продление без переселения.»</div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🔒 Do Not Move</h3><p>Mark as Do Not Move Room → замок. Снимается при check-in. Only Do Not Move task.</p></div>
+    <div class="card"><h3>🔄 Swap / Shift</h3><p>Обмен номерами между бронями / перенос на другой номер. Также в Front Desk Workspace.</p></div>
+  </div>
+  <div class="note"><b>Показать:</b> Room link → Room Details → Room Status только Inspected → Include: Next Blocked Date → Search → колонка в результатах → Assign → Remove → снова Assign. Замок Do Not Move показать.</div>
+</section>
+
+<!-- 15 P3 -->
+<section class="slide practice">
+  <div class="kicker">Practice 3 · 12:05</div>
+  <h2>🚀 Практика: Stay Details + номер</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Stay Details → Edit → изменить Arrival Time → Save</div></div>
+    <div class="check"><div class="num">2</div><div>Edit with Look To Book → продлить на 1 ночь (availability!)</div></div>
+    <div class="check"><div class="num">3</div><div>Room link → фильтр: Room Status = Inspected ONLY</div></div>
+    <div class="check"><div class="num">4</div><div>Include: Next Blocked Date → Search</div></div>
+    <div class="check"><div class="num">5</div><div>Выбрать номер с пустым/дальним Next Blocked Date → Assign</div></div>
+    <div class="check"><div class="num">6</div><div>Do Not Move → замок ✅ → Allow Move</div></div>
+    <div class="check"><div class="num">7</div><div>🏁 Объяснение Next Blocked Date своими словами — +10 очков</div></div>
+  </div>
+  <div class="note"><b>Контроль:</b> если продление на 1 ночь блокируется availability — это и есть урок: Look To Book не пустит туда, где нет мест.</div>
+</section>
+
+<!-- 16 RATE INFO + DAILY -->
+<section class="slide">
+  <div class="kicker">12:20 · Rates</div>
+  <h2>Rate Info + Daily Details</h2>
+  <div class="grid g2">
+    <div class="card"><h3>📊 Rate Info (только чтение)</h3>
+      <ul>
+        <li>Date · Rate Code · Rate · Package · Sub Total · <b>Generates</b> · Amount</li>
+        <li>(i) — разбивка налогов на дату</li>
+        <li>Сводка: Total Cost of Stay · Deposit Paid · Total (Estimated)</li>
+      </ul>
+    </div>
+    <div class="card"><h3>🌙 Daily Details (по ночам)</h3>
+      <ul>
+        <li>Specific Date (⋮ → Edit) или Grid (Edit Daily Details)</li>
+        <li>Своя ночь — свой rate code (пятница дороже)</li>
+        <li>Apply To Future Nights · Refresh Rate</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hook">💬 «Пример: Rate 37,500 + Generates 7,500 (20% налог/сервис) = Amount 45,000 AMD. Generates — авто-начисления из rate code, их не трогаем руками.»</div>
+  <div class="warn"><b>Права:</b> Edit Daily Details — задача в роли, иначе только просмотр. Sharing-брони и брони &gt;100 ночей — всегда только просмотр. Смена rate code сбрасывает скидки.</div>
+  <div class="note"><b>Показать:</b> Rate Info кейса → (i) → Daily Details → Grid → Specific Date → ⋮ → Edit (не менять rate!) → Refresh Rate упомянуть. Менять тариф — только Edit/Edit with Look To Book.</div>
+</section>
+
+<!-- 17 P4 -->
+<section class="slide practice">
+  <div class="kicker">Practice 4 · 12:35</div>
+  <h2>🚀 Практика: тарифы по ночам</h2>
+  <div class="timer" data-min="10"><div class="t-display">10:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Rate Info своей брони → прочитать каждую колонку</div></div>
+    <div class="check"><div class="num">2</div><div>Клик (i) у Amount → разбивка налогов на дату</div></div>
+    <div class="check"><div class="num">3</div><div>Daily Details → Grid: найти rate каждой ночи</div></div>
+    <div class="check"><div class="num">4</div><div>Specific Date → ⋮ → Edit → осмотреть поля (rate не менять)</div></div>
+    <div class="check"><div class="num">5</div><div>🏁 Первый объясняет Generates вслух — +10 очков</div></div>
+  </div>
+</section>
+
+<!-- 18 QUIZ A -->
+<section class="slide">
+  <div class="kicker">12:45 · Quiz A</div>
+  <h2>⚡ Quiz: создание + навигация</h2>
+  <p class="quiz-hint">8 вопросов. Команды по кругу, верный ответ = +5 очков. Клик — открыть ответ.</p>
+  <div class="quiz-wrap">
+    <div class="q"><div class="q-num">1</div><div class="q-text">Главное правило перед созданием нового профиля?</div><div class="a">Найти существующий — дубликаты недопустимы</div></div>
+    <div class="q"><div class="q-num">2</div><div class="q-text">Confirmation Number — что это?</div><div class="a">Уникальный номер брони — её паспорт</div></div>
+    <div class="q"><div class="q-num">3</div><div class="q-text">Single vs Multi Segment?</div><div class="a">Одна бронь vs сложное путешествие (Trip Composer)</div></div>
+    <div class="q"><div class="q-num">4</div><div class="q-text">Статус «Arrival» значит?</div><div class="a">Сегодня дата заезда — гость ожидается сегодня</div></div>
+    <div class="q"><div class="q-num">5</div><div class="q-text">Менять даты брони — какой кнопкой?</div><div class="a">Edit with Look To Book — проверка availability</div></div>
+    <div class="q"><div class="q-num">6</div><div class="q-text">Какой Room Status можно назначать?</div><div class="a">Только Inspected</div></div>
+    <div class="q"><div class="q-num">7</div><div class="q-text">Next Blocked Date — зачем?</div><div class="a">Выбрать номер без ближних блокировок — продление без room move</div></div>
+    <div class="q"><div class="q-num">8</div><div class="q-text">Generates в Rate Info — что показывает?</div><div class="a">Авто-налоги/сборы из конфигурации rate code</div></div>
+  </div>
+</section>
+
+<!-- 19 LUNCH -->
+<section class="slide dark">
+  <div class="big-emoji">🍽</div>
+  <h2>Обед</h2>
+  <p>После обеда — биллинг: где деньги, там routing.</p>
+  <div class="time-badge">12:55 → 13:55</div>
+</section>
+
+<!-- 20 NOTIFICATIONS -->
+<section class="slide">
+  <div class="kicker">13:55 · Notifications</div>
+  <h2>Notifications — голос брони</h2>
+  <div class="grid g4">
+    <div class="card"><h3>📝 Notes</h3><p>Пассивная информация для коллег. Internal — не виден гостю</p></div>
+    <div class="card" style="border-top:6px solid var(--red)"><h3>🚨 Alerts</h3><p>Красная полоса при КАЖДОМ открытии брони. Только важное: VIP, платёж, medical</p></div>
+    <div class="card"><h3>📌 Traces</h3><p>ЗАДАЧА для отдела с датой. «Confirm airport pickup» → resolve</p></div>
+    <div class="card"><h3>⏰ Wakeup Call</h3><p>Только checked-in с номером. Date, Time, Follow-Up → PBX звонит</p></div>
+  </div>
+  <div class="hook">💬 «Notes — записал и забыл. Trace — записал и ОБЯЗАН сделать. Alert — крик, который видят все, всегда.»</div>
+  <div class="warn"><b>Trace без даты — бессмыслен.</b> Wakeup: Status Pending → Completed / No Answer, PBX повторяет 2–3 раза.</div>
+  <div class="note"><b>Показать:</b> Note (Internal) → Alert «VIP guest» → открыть бронь заново — красная полоса! → Trace: FO, завтра → Wakeup на незаехавшей брони — обсудить ошибку. Attachments/Guest Messages/Housekeeping — обзорно.</div>
+</section>
+
+<!-- 21 P5 -->
+<section class="slide practice">
+  <div class="kicker">Practice 5 · 14:15</div>
+  <h2>🚀 Практика: Notifications</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Note (Internal): «Гость просил поздний checkout»</div></div>
+    <div class="check"><div class="num">2</div><div>Alert: «VIP guest» → открыть бронь заново → красная полоса</div></div>
+    <div class="check"><div class="num">3</div><div>Trace: Front Office, завтра, «Confirm airport pickup»</div></div>
+    <div class="check"><div class="num">4</div><div>Wakeup Call на незаехавшей брони — почему ошибка?</div></div>
+    <div class="check"><div class="num">5</div><div>🏁 Красная полоса Alert у всей команды — +10 очков</div></div>
+  </div>
+  <div class="note"><b>Контроль:</b> wakeup на Reserved брони — ожидаемо не выйдет: номер не назначен, гость не заехал. Это и есть урок.</div>
+</section>
+
+<!-- 22 BILLING -->
+<section class="slide">
+  <div class="kicker">14:30 · Billing</div>
+  <h2>Billing — финансовое сердце брони</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🪟 Один folio, 8 окон</h3><p>Window 1 — гость (по умолчанию). Windows 2–8 — маршрутизация: компания, агент, работодатель</p></div>
+    <div class="card"><h3>💸 Post Charge / Payment</h3><p>Charge: Code + Price + Quantity. Payment: Method + Amount. Иконка метода + Payee на каждом окне</p></div>
+    <div class="card"><h3>⋮ Actions</h3><p>Edit Posting · Transfer · Adjustment · Quick Split · Interim Folio · Delete (только текущий день!)</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🤝 Move Charges</h3><p> Billing drawer → drag &amp; drop транзакций между окнами и бронями. Красиво, но без split</p></div>
+    <div class="card"><h3>🧾 Interim / Advance</h3><p>Interim — гасит баланс без выезда. Advance — проводит будущие ночи. Checkout — полный расчёт</p></div>
+  </div>
+  <div class="warn"><b>Платежи НИКОГДА не удаляются</b> — даже в тот же день. Только refund или reverse. Delete Transaction — не-платежи, текущий день, до EOD.</div>
+  <div class="note"><b>Показать:</b> Billing кейса → окна → Post Charge (Room Service 5,000 AMD) → vertical ellipsis → меню. Кейс: Balance 0.00 — заряд добавит баланс. Удалить проведённый charge (тот же день) — можно.</div>
+</section>
+
+<!-- 23 ROUTING -->
+<section class="slide">
+  <div class="kicker">14:50 · Routing</div>
+  <h2>Routing Instructions — «правила движения»</h2>
+  <div class="grid g3">
+    <div class="card"><div class="badge gold">Type</div><p><b>Folio</b> — window 2–8 той же брони · <b>Room</b> — другая бронь (group master) · <b>Request/Comp</b> — комплиментары</p></div>
+    <div class="card"><div class="badge gold">Codes</div><p><b>RT</b> = Room &amp; Tax · <b>FB</b> = Food &amp; Bev · <b>PH</b> = Phone · <b>*</b> = ВСЁ (лимиты недоступны)</p></div>
+    <div class="card"><div class="badge gold">Куда</div><p>Payee (Company/Agent) + Address (AR Address для City Ledger) + Date Range (Entire Stay / Specific / Days of Week)</p></div>
+  </div>
+  <div class="hook">💬 «Сортировочная машина на почте: каждый заряд (письмо) по коду уезжает в свой ящик (window). Настраивается ОДИН раз — дальше всё само.»</div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🏢 Сценарий</h3><p>Компания платит Room &amp; Tax → RT на Window 2, Payee = Company. Гость платит еду на Window 1. На выезде: гость — картой, компания — City Ledger инвойс</p></div>
+    <div class="card"><h3>⚙️ Default routing</h3><p>Настройте на ПРОФИЛЕ компании → OPERA предложит применить при каждой брони. Иерархия: Rate Code → Source → Agent → Company → Contact → Promo</p></div>
+  </div>
+  <div class="warn"><b>Routing меняет только БУДУЩИЕ проводки.</b> Apply Instructions to Postings — для уже заехавших с зарядами. Routing настраивать ДО check-in.</div>
+  <div class="note"><b>Показать:</b> Routing Instructions → New → Type=Folio, Window 2 → Payee=Other → Company → RT → Save. Routing Limits (Amount/Percent/Covers) — упомянуть.</div>
+</section>
+
+<!-- 24 P6 -->
+<section class="slide practice">
+  <div class="kicker">Practice 6 · 15:10</div>
+  <h2>🚀 Практика: routing на Window 2</h2>
+  <div class="timer" data-min="15"><div class="t-display">15:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>I Want To → Routing Instructions → New</div></div>
+    <div class="check"><div class="num">2</div><div>Type = Folio → Window 2 · Payee = Other → своя Company из пятницы</div></div>
+    <div class="check"><div class="num">3</div><div>Routing Code <b>RT</b> (Room &amp; Tax) → Save</div></div>
+    <div class="check"><div class="num">4</div><div>Payment Instructions Window 2: Payment Method = Direct Bill</div></div>
+    <div class="check"><div class="num">5</div><div>Billing → тестовый Post Charge → проверка: ушёл на Window 2?</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Routing работает автоматически — +15 очков</div></div>
+  </div>
+  <div class="note"><b>Следи:</b> если заряд не уходит на Window 2 — проверь даты routing (Entire Stay) и что Payee выбран. Это самая частая ошибка.</div>
+</section>
+
+<!-- 25 BREAK -->
+<section class="slide dark">
+  <div class="big-emoji">☕</div>
+  <h2>Перерыв</h2>
+  <p>Дальше — фиксированные заряды, house accounts и стена Night Audit.</p>
+  <div class="time-badge">15:25 → 15:40</div>
+</section>
+
+<!-- 26 FIXED CHARGES + PAYMENT INSTRUCTIONS -->
+<section class="slide">
+  <div class="kicker">15:40 · Billing детали</div>
+  <h2>Fixed Charges · Payment Instructions · Deposit</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🔁 Fixed Charges</h3><p>Повторяющиеся заряды: Once · Daily · Weekly · Monthly… Amount или % of Room Rate. Постятся в EOD автоматически</p></div>
+    <div class="card"><h3>💳 Payment Instructions</h3><p>КАК платит каждое окно: Method · Card · No Post · Pre/Post-Stay Charging · Auto-settle · Credit Limit Auto Pay</p></div>
+    <div class="card"><h3>🏦 Deposit / Cancellation</h3><p>Депозиты до заезда · penalty за отмену (Auto Post Cancellation Penalty) · Pay By Link статус</p></div>
+  </div>
+  <div class="hook">💬 «Парковка 2,000 AMD каждый день? Fixed Charge Daily — и EOD сам постит. Гость не может наставить телефонных? No Post на окне.»</div>
+  <div class="warn"><b>Fixed Charges после EOD</b> — уже проведены: только Adjustment. Deposit Required индикатор — из Reservation Type.</div>
+  <div class="note"><b>Показать:</b> Fixed Charges → New (Frequency: Daily, Amount 2,000, любой code) → Payment Instructions: методы, No Post → Deposit/Cancellation: политика кейса. Обязательно: No Post показывает предупреждение при ручном постинге.</div>
+</section>
+
+<!-- 27 HOUSE POSTING -->
+<section class="slide">
+  <div class="kicker">16:00 · House Posting Account</div>
+  <h2>House Posting Account — биллинг без проживания</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🎯 Зачем</h3><p>Счета сотрудников и отделов · корректировки выехавших · group master billing · депозиты без инвентаря</p></div>
+    <div class="card"><h3>🛏 Pseudo Room Type</h3><p>Тип номера без инвентаря: не занимает реальные номера, availability не проверяется</p></div>
+    <div class="card"><h3>♻️ Always Checked In</h3><p>Цикл: checkout → авто-новая бронь → auto check-in → снова. Для постоянных счетов отделов</p></div>
+  </div>
+  <div class="hook">💬 «Отдел продаж постоянно ест в ресторане? House account на псевдо-номере — и все заряды в одном счёте. Room Diary его не видит.»</div>
+  <div class="warn"><b>Checkout house account:</b> все windows = 0. Появляется в поиске броней — фильтруйте по типу номера. Market/Source коды обязательны.</div>
+  <div class="note"><b>Показать:</b> I Want To → House Posting Account → Pseudo Room Type → Rate Code → Save. Псевдо-типы настраиваются в Administration → Rooms → Room Types (Pseudo = Yes) — упомянуть, не заходить.</div>
+</section>
+
+<!-- 28 NIGHT AUDIT RULES -->
+<section class="slide">
+  <div class="kicker">16:15 · CRITICAL</div>
+  <h2>До и после <span class="accent">Night Audit</span></h2>
+  <div class="grid g3">
+    <div class="card" style="border-top:6px solid var(--green)"><div class="badge green">✅ До EOD — всё можно</div><p>Даты · номер · тариф · коды · routing · fixed charges · платежи · статусы · traces</p></div>
+    <div class="card" style="border-top:6px solid var(--red)"><div class="badge red">❌ После EOD — нельзя</div><p>Price/Qty/Amount прошлых дат → <b>Adjustment</b> · удаление платежей → <b>refund</b> · Market/Source за вчера → бухгалтерия · No-Show → <b>Reinstate</b></p></div>
+    <div class="card" style="border-top:6px solid var(--gold)"><h3>⚠️ С условиями</h3><p>Будущие ночи — свободно · новые заряды — на текущую дату · routing — только будущее · Income Audit — если активен</p></div>
+  </div>
+  <div class="hook">💬 Хором: «Редактируй до EOD · Adjustment для прошлого · Платежи перманентны · Routing — только будущее.»</div>
+  <div class="warn"><b>EOD — это стена.</b> Due Out не checkout → EOD halt: check out или extend ДО аудита. Reinstate = НОВАЯ бронь, оригинал остаётся в статистике.</div>
+  <div class="note"><b>Скажи:</b> «Ночная смена запечатывает день. Всё, что не успели до EOD — лечится Adjustment'ом или Reinstate, но никогда — удалением.» Adjustment: Billing → транзакция → Amount/% → Reason.</div>
+</section>
+
+<!-- 29 QUIZ B -->
+<section class="slide">
+  <div class="kicker">16:35 · Quiz B</div>
+  <h2>⚡ Quiz: биллинг + EOD</h2>
+  <p class="quiz-hint">8 вопросов. Команды по кругу, верный ответ = +5 очков. Клик — открыть ответ.</p>
+  <div class="quiz-wrap">
+    <div class="q"><div class="q-num">1</div><div class="q-text">Сколько billing windows у брони?</div><div class="a">8 — Window 1 (гость) до Window 8</div></div>
+    <div class="q"><div class="q-num">2</div><div class="q-text">Type=Folio — куда идут заряды?</div><div class="a">На window 2–8 той же брони</div></div>
+    <div class="q"><div class="q-num">3</div><div class="q-text">Routing Code * — что делает?</div><div class="a">Маршрутизирует ВСЕ заряды (лимиты недоступны)</div></div>
+    <div class="q"><div class="q-num">4</div><div class="q-text">Можно ли удалить платёж?</div><div class="a">НЕТ — никогда. Только refund / reverse</div></div>
+    <div class="q"><div class="q-num">5</div><div class="q-text">Fixed Charges — когда постятся?</div><div class="a">Автоматически в процессе EOD</div></div>
+    <div class="q"><div class="q-num">6</div><div class="q-text">Вчерашний тариф неверен (после EOD) — как исправить?</div><div class="a">Adjustment в Billing — с reason и audit trail</div></div>
+    <div class="q"><div class="q-num">7</div><div class="q-text">No-Show после EOD — как вернуть гостя?</div><div class="a">Reinstate — создаёт НОВУЮ бронь</div></div>
+    <div class="q"><div class="q-num">8</div><div class="q-text">Deduct vs Non-Deduct block?</div><div class="a">Deduct вычитает номера из inventory, Non-Deduct — нет</div></div>
+  </div>
+</section>
+
+<!-- 30 BLOCKS -->
+<section class="slide">
+  <div class="kicker">16:45 · Blocks</div>
+  <h2>Blocks — групповые блоки номеров</h2>
+  <div class="grid g3">
+    <div class="card"><h3>📦 Что это</h3><p>Allocation номеров для группы: свадьба, конференция, tour — без именных броней</p></div>
+    <div class="card"><h3>➖➕ Deduct vs Non</h3><p><b>Deduct</b> — вычитает из inventory (нельзя продать) · <b>Non-Deduct</b> — остаётся в продаже</p></div>
+    <div class="card"><h3>📋 Pickup</h3><p>Именные брони из блока: Rooming List (импорт CSV/Excel) или Look To Book</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>📊 GRC — Group Rooms Control</h3><p>Ежедневная сводка: blocked · contracted · picked up · available. Release date — после неё непроданные номера возвращаются</p></div>
+    <div class="card"><h3>🔁 Tour Series</h3><p>Custom (разные даты) · Periodic (регулярные интервалы) · Itinerary (multi-property)</p></div>
+  </div>
+  <div class="warn"><b>Block без pickup = потеря revenue.</b> Следите за release date: непроданные номера должны вернуться в продажу.</div>
+  <div class="note"><b>Показать:</b> Blocks → Manage Block → список → открыть блок → GRC (blocked/picked up по дням). Обзор — глубокий разбор блоков отдельно, если попросите.</div>
+</section>
+
+<!-- 31 ROOM DIARY -->
+<section class="slide">
+  <div class="kicker">17:00 · Room Diary</div>
+  <h2>Room Diary — карта загрузки отеля</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🗺 Layout</h3><p>Слева номера, колонки — даты, бары — брони. Legend — все иконки. Teal — занято, nimbus gray — OOO/OOS</p></div>
+    <div class="card"><h3>🖱 Действия</h3><p>Hover — quick summary · двойной клик — открыть бронь · drag-n-drop — другой номер/даты</p></div>
+    <div class="card"><h3>🔎 Views</h3><p>1/7/14/21/28 дней · Statistics — occupancy · Property Calendar · фильтры Assigned/Back to Back/Linked</p></div>
+  </div>
+  <div class="hook">💬 «Room Diary — лучшая картина загрузки. Видишь узкие места и свободные окна глазами менеджера.»</div>
+  <div class="warn"><b>Drag-n-drop меняет room assignment:</b> проверяй, что целевой номер Inspected. Прошлые даты — locked после EOD. Из Diary можно создать: Reservation, Walk-in, OOO/OOS.</div>
+  <div class="note"><b>Показать:</b> Room Diary → 14 дней → Legend → hover → двойной клик → перетащить тестовую бронь на другой Inspected номер → вернуть. Views и Statistics — коротко.</div>
+</section>
+
+<!-- 32 P7 -->
+<section class="slide practice">
+  <div class="kicker">Practice 7 · 17:15</div>
+  <h2>🚀 Практика: Room Diary</h2>
+  <div class="timer" data-min="10"><div class="t-display">10:00</div><div class="t-label">клик = старт</div></div>
+  <div class="checklist">
+    <div class="check"><div class="num">1</div><div>Room Diary → 14 дней → Legend (иконки)</div></div>
+    <div class="check"><div class="num">2</div><div>Найти свою бронь → hover → quick summary</div></div>
+    <div class="check"><div class="num">3</div><div>Двойной клик → бронь открылась в Overview</div></div>
+    <div class="check"><div class="num">4</div><div>Drag-n-drop своей брони на другой номер (Inspected!)</div></div>
+    <div class="check"><div class="num">5</div><div>Вернуть бронь обратно</div></div>
+    <div class="check"><div class="num">6</div><div>🏁 Аккуратный drag-n-drop без конфликтов — +10 очков</div></div>
+  </div>
+</section>
+
+<!-- 33 FINAL -->
+<section class="slide">
+  <div class="kicker">17:25 · Финал</div>
+  <h2>Резервации — покорены 🎉</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🏠 Домашка</h3><p>3 брони в UAT: Guaranteed · 6PM Hold · с routing на Window 2. Плюс номер с Next Blocked Date.</p></div>
+    <div class="card"><h3>📌 Запомнить</h3><p>Inspected only · Edit with Look To Book · Платежи перманентны · Routing до check-in</p></div>
+    <div class="card"><h3>📅 Следующий шаг</h3><p>Сессия 3 — Front Desk: Check-in · Check-out · No-Show · cashiering</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:2.5vh">
+    <div class="card"><h3>🏆 Итоги Team Challenge</h3><p>Объявить победителя двух дней. Счёт — слайд или клавиша G.</p></div>
+    <div class="card"><h3>🎁 Раздаём</h3><p>Quick Reference Module 02 · доступы UAT · ваши брони ждут заездов в третьей сессии</p></div>
+  </div>
+  <div class="note"><b>Q&amp;A:</b> «Ситуации из практики — особенно routing и no-show. Дольше обычного: биллинг рождает вопросы.» Завершить к 17:55.</div>
+</section>
+
+<!-- 34 THANK YOU -->
+<section class="slide dark">
+  <div class="big-emoji">🙏</div>
+  <h2>Շնորհակալություն!</h2>
+  <p>Спасибо за день. Брони созданы, routing настроен.<br>Ваши Confirmation Numbers ждут заезда.</p>
+  <div class="time-badge">OPERA Cloud · Ramada Yerevan · 30.11.2026</div>
+</section>
+
+</div><!-- /deck -->
+
+<!-- chrome -->
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="brand">OPERA CLOUD TRAINING · RAMADA YEREVAN · MODULE 02</div>
+<div class="help" id="help">
+  <b>←/Space</b> — вперёд · <b>→</b> — назад<br>
+  <b>N</b> — подсказки спикера · <b>G</b> — счёт команд<br>
+  <b>F</b> — полный экран · <b>H</b> — скрыть эту подсказку
+</div>
+
+<div class="overlay" id="scoreOverlay">
+  <div class="panel">
+    <h3 style="margin-bottom:2vh">🏆 Счёт команд</h3>
+    <div class="sb" id="sbOverlay">
+      <div class="team"><div class="t-name">Team 1</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(0,-5)">−5</button> <button class="btn gold" onclick="addScore(0,5)">+5</button></div>
+      <div class="team"><div class="t-name">Team 2</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(1,-5)">−5</button> <button class="btn gold" onclick="addScore(1,5)">+5</button></div>
+      <div class="team"><div class="t-name">Team 3</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(2,-5)">−5</button> <button class="btn gold" onclick="addScore(2,5)">+5</button></div>
+      <div class="team"><div class="t-name">Team 4</div><div class="t-score">0</div><button class="btn navy" onclick="addScore(3,-5)">−5</button> <button class="btn gold" onclick="addScore(3,5)">+5</button></div>
+    </div>
+    <div style="margin-top:2.5vh;text-align:right"><button class="btn ghost" onclick="document.getElementById('scoreOverlay').classList.remove('show')">Закрыть (G)</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== deck engine ===== */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const progress=document.getElementById('progress');
+const counter=document.getElementById('counter');
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  progress.style.width=((cur+1)/slides.length*100)+'%';
+  counter.textContent=(cur+1)+' / '+slides.length;
+  stopAllTimers();
+}
+function next(){show(cur+1)}
+function prev(){show(cur-1)}
+
+/* quiz reveal */
+document.querySelectorAll('.q').forEach(q=>{
+  q.addEventListener('click',e=>{e.stopPropagation();q.classList.toggle('open')});
+});
+
+/* click-advance (ignore interactive zones) */
+document.addEventListener('click',e=>{
+  if(e.target.closest('.q,.timer,button,.overlay,.t-name,[contenteditable]'))return;
+  next();
+});
+
+/* keys */
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('[contenteditable]'))return;
+  switch(e.key){
+    case 'ArrowRight':case ' ':case 'PageDown':e.preventDefault();next();break;
+    case 'ArrowLeft':case 'PageUp':e.preventDefault();prev();break;
+    case 'Home':show(0);break;
+    case 'End':show(slides.length-1);break;
+    case 'n':case 'N':case 'т':case 'Т':document.body.classList.toggle('notes');break;
+    case 'g':case 'G':case 'п':case 'П':document.getElementById('scoreOverlay').classList.toggle('show');renderScores();break;
+    case 'f':case 'F':case 'а':case 'А':document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();break;
+    case 'h':case 'H':case 'р':case 'Р':document.getElementById('help').classList.toggle('show');break;
+    case 'Escape':document.getElementById('scoreOverlay').classList.remove('show');document.getElementById('help').classList.remove('show');break;
+  }
+});
+
+/* ===== timers ===== */
+let audioCtx=null;
+function beep(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    o.frequency.value=880;o.type='sine';
+    g.gain.setValueAtTime(.3,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.5);
+    o.start();o.stop(audioCtx.currentTime+.5);
+  }catch(err){}
+}
+const timers=[];
+document.querySelectorAll('.timer').forEach(t=>{
+  const total=parseInt(t.dataset.min||'10',10)*60;
+  const disp=t.querySelector('.t-display'),lab=t.querySelector('.t-label');
+  const st={t,el:disp,label:lab,total,rem:total,int:null,run:false};
+  timers.push(st);
+  t.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(st.run){clearInterval(st.int);st.run=false;lab.textContent='пауза';return}
+    st.run=true;lab.textContent='идёт...';
+    st.int=setInterval(()=>{
+      st.rem--;
+      if(st.rem<=0){clearInterval(st.int);st.run=false;st.rem=0;st.t.classList.remove('running');st.t.classList.add('done');lab.textContent='время!';beep();return}
+      render(st);
+    },1000);
+    st.t.classList.add('running');
+  });
+  render(st);
+  function render(s){
+    const m=String(Math.floor(s.rem/60)).padStart(2,'0'),sec=String(s.rem%60).padStart(2,'0');
+    s.el.textContent=m+':'+sec;
+  }
+});
+function stopAllTimers(){timers.forEach(s=>{if(s.int)clearInterval(s.int);s.run=false;if(s.label)s.label.textContent='клик = старт'})}
+
+/* ===== scoreboard ===== */
+let scores=[0,0,0,0],names=['Team 1','Team 2','Team 3','Team 4'];
+try{const saved=JSON.parse(localStorage.getItem('ramada_res_scores')||'null');if(saved){scores=saved.s;saved.n&&(names=saved.n)}}catch(e){}
+function saveScores(){try{localStorage.setItem('ramada_res_scores',JSON.stringify({s:scores,n:names}))}catch(e){}}
+function renderScores(){
+  document.querySelectorAll('#sbOverlay .team').forEach((el,i)=>{
+    el.querySelector('.t-score').textContent=scores[i];
+    el.querySelector('.t-name').textContent=names[i];
+  });
+}
+function addScore(i,d){scores[i]+=d;saveScores();renderScores();}
+renderScores();
+
+/* init */
+show(0);
+setTimeout(()=>document.getElementById('help').classList.add('show'),1200);
+setTimeout(()=>document.getElementById('help').classList.remove('show'),6000);
+</script>
+</body>
+</html>
